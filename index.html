@@ -3,152 +3,314 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PulseDeck — Live Crypto Calls & Creator Rewards</title>
+  <title>PulseDeck — Native Social Coin Launchpad & Creator Rewards</title>
   <style>
     :root {
       --bg: #0b0e14;
       --card: #151a24;
       --accent: #00e676;
       --accent2: #2979ff;
+      --danger: #ff5252;
       --text: #f1f5f9;
       --muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 14px; max-width: 600px; margin: auto; }
+    body { background: var(--bg); color: var(--text); padding: 14px; max-width: 600px; margin: auto; padding-bottom: 50px; }
     header { display: flex; justify-content: space-between; align-items: center; padding: 10px 0 16px; border-bottom: 1px solid #1e293b; }
-    .logo { font-size: 1.4rem; font-weight: 800; color: var(--accent); letter-spacing: -0.5px; }
+    .logo { font-size: 1.45rem; font-weight: 800; color: var(--accent); letter-spacing: -0.5px; }
     .logo span { color: #fff; }
-    .badge { background: rgba(0, 230, 118, 0.15); color: var(--accent); padding: 4px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; }
+    .badge { background: rgba(0, 230, 118, 0.15); color: var(--accent); padding: 5px 11px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; }
     .card { background: var(--card); border-radius: 14px; padding: 14px; margin-top: 14px; border: 1px solid #1e293b; }
-    h2 { font-size: 1rem; margin-bottom: 10px; color: #fff; }
-    p.sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
-    .btn { display: inline-block; width: 100%; text-align: center; background: var(--accent); color: #000; font-weight: 700; padding: 11px; border-radius: 10px; text-decoration: none; border: none; cursor: pointer; font-size: 0.92rem; margin-top: 6px; }
+    h2 { font-size: 1rem; margin-bottom: 8px; color: #fff; display: flex; align-items: center; justify-content: space-between; }
+    p.sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
+    .btn { display: inline-block; width: 100%; text-align: center; background: var(--accent); color: #000; font-weight: 700; padding: 11px; border-radius: 10px; text-decoration: none; border: none; cursor: pointer; font-size: 0.9rem; margin-top: 6px; }
     .btn-blue { background: var(--accent2); color: #fff; }
     input, textarea { width: 100%; background: #0f131a; border: 1px solid #2d3748; color: #fff; padding: 10px; border-radius: 8px; margin-bottom: 8px; font-size: 0.9rem; }
-    .chart-box { width: 100%; height: 320px; border-radius: 10px; overflow: hidden; border: 1px solid #1e293b; }
-    .post { background: #0f131a; border: 1px solid #1e293b; border-radius: 10px; padding: 12px; margin-top: 10px; }
+    .chart-box { width: 100%; height: 270px; border-radius: 10px; overflow: hidden; border: 1px solid #1e293b; }
+    .post { background: #0f131a; border: 1px solid #1e293b; border-radius: 12px; padding: 12px; margin-top: 10px; }
     .post-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
-    .coin-tag { color: var(--accent); font-weight: 700; }
-    .post-body { font-size: 0.9rem; line-height: 1.4; margin-bottom: 10px; }
+    .coin-tag { color: var(--accent); font-weight: 800; font-size: 0.92rem; }
+    .post-body { font-size: 0.88rem; line-height: 1.4; margin-bottom: 8px; }
+    .stats-bar { display: flex; justify-content: space-between; background: #151a24; padding: 8px 10px; border-radius: 8px; font-size: 0.78rem; margin-bottom: 8px; color: #cbd5e1; }
+    .progress-wrap { width: 100%; height: 7px; background: #1e293b; border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.3s ease; }
     .post-actions { display: flex; gap: 8px; }
-    .small-btn { flex: 1; padding: 8px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; text-align: center; text-decoration: none; border: none; cursor: pointer; }
-    .trade-link { background: var(--accent); color: #000; }
+    .small-btn { flex: 1; padding: 9px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; text-align: center; border: none; cursor: pointer; }
+    .buy-btn { background: var(--accent); color: #000; }
     .like-btn { background: #1e293b; color: #fff; }
-    .ref-box { background: #0f131a; padding: 10px; border-radius: 8px; font-size: 0.82rem; color: var(--accent); word-break: break-all; margin-bottom: 8px; border: 1px dashed #334155; }
+    .ref-box { background: #0f131a; padding: 10px; border-radius: 8px; font-size: 0.8rem; color: var(--accent); word-break: break-all; margin-bottom: 8px; border: 1px dashed #334155; }
+    .hidden { display: none; }
+    .row { display: flex; gap: 8px; }
+    .earn-pill { background: #0f131a; border: 1px solid #2d3748; padding: 10px; border-radius: 10px; margin-top: 8px; font-size: 0.82rem; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="logo">Pulse<span>Deck</span></div>
-    <div class="badge" id="userPoints">⚡ 100 PTS</div>
+    <div class="badge" id="userBadge">Guest Mode</div>
   </header>
 
-  <!-- OWNER MONETIZATION BANNER (REPLACE WITH YOUR AFFILIATE LINK) -->
-  <div class="card">
-    <h2>🔥 Featured Trading Terminal</h2>
-    <p class="sub">Trade trending Solana & meme tokens fast with zero extra fees.</p>
-    <a href="https://pump.fun" target="_blank" class="btn">Trade Hot Coins Now ↗</a>
+  <div id="refNotice" class="card hidden" style="border-color: #00e676;">
+    <p class="sub" style="margin:0; color:#00e676;">🎉 Invited by Partner ID: <strong id="refNameDisplay"></strong> — Create an account to lock in referral bonuses!</p>
   </div>
 
-  <!-- LIVE CHART WIDGET -->
-  <div class="card">
-    <h2>📈 Live Market Pulse</h2>
-    <div class="chart-box">
-      <iframe src="https://dexscreener.com" width="100%" height="100%" frameborder="0"></iframe>
+  <!-- ACCOUNT SIGNUP / LOGIN -->
+  <div class="card" id="authCard">
+    <h2>👤 Create Your PulseDeck Account</h2>
+    <p class="sub">Get <strong>1,000 FREE Pulse Coins</strong> on signup, launch your own coins, and earn fees whenever people you invite trade!</p>
+    <input type="text" id="authUsername" placeholder="Choose Username (e.g. CryptoKing)" />
+    <input type="email" id="authEmail" placeholder="Email Address" />
+    <input type="password" id="authPassword" placeholder="Password (min 6 characters)" />
+    <div class="row">
+      <button class="btn" onclick="signUpUser()">Create Free Account</button>
+      <button class="btn btn-blue" onclick="loginUser()">Log In</button>
     </div>
   </div>
 
-  <!-- CREATOR CALL & AFFILIATE POST BOX -->
-  <div class="card">
-    <h2>📢 Post a Coin Call & Earn</h2>
-    <p class="sub">Share your market insight and attach <strong>your own referral link</strong> so traders earn you commissions!</p>
-    <input type="text" id="username" placeholder="Your Username (e.g. CryptoKing)" />
-    <input type="text" id="coinName" placeholder="Coin Ticker (e.g. $SOL, $WIF)" />
-    <textarea id="insight" rows="2" placeholder="Write your call or market tip..."></textarea>
-    <input type="url" id="userRefLink" placeholder="Your Personal Referral Link (https://...)" />
-    <button class="btn btn-blue" onclick="addPost()">Publish Call (+25 PTS)</button>
+  <!-- CREATOR & REFERRAL EARNING HUB -->
+  <div class="card hidden" id="profileCard">
+    <h2>⚡ Creator & Referral Wallet <button onclick="logoutUser()" style="background:none;border:none;color:#94a3b8;font-size:0.78rem;cursor:pointer;">Log Out</button></h2>
+    <div class="earn-pill">
+      <div>💰 <strong>Available Balance:</strong> <span id="balDisplay" style="color:#00e676;font-weight:800;">1,000</span> PULSE</div>
+      <div style="margin-top:4px;">🏆 <strong>Creator & Referral Earnings:</strong> <span id="earnedDisplay" style="color:#38bdf8;font-weight:800;">0</span> PULSE</div>
+    </div>
+
+    <div style="margin-top:12px;">
+      <p class="sub" style="margin-bottom:4px;">🔗 <strong>Your Locked-In Referral Link</strong> (Earn 5% of every trade your invited users make!):</p>
+      <div class="ref-box" id="myInviteLink">Loading...</div>
+      <button class="btn" onclick="copyInvite()">Copy & Share My Referral Link</button>
+    </div>
   </div>
 
-  <!-- COMMUNITY FEED -->
+  <!-- LIVE MARKET PULSE -->
   <div class="card">
-    <h2>💬 Live Creator Feed</h2>
-    <div id="feed"></div>
+    <h2>📈 Live Market Chart</h2>
+    <div class="chart-box">
+      <iframe id="tvChart" width="100%" height="100%" frameborder="0"></iframe>
+    </div>
   </div>
 
-  <!-- VIRAL REFERRAL LINK GENERATOR -->
+  <!-- CREATE YOUR OWN COIN ON PULSEDECK -->
   <div class="card">
-    <h2>🔗 Invite Friends & Climb Leaderboard</h2>
-    <p class="sub">Share your PulseDeck invite link to grow your creator rank and boost your pinned calls.</p>
-    <div class="ref-box" id="myInviteLink">https://github.io</div>
-    <button class="btn" onclick="copyInvite()">Copy My Invite Link</button>
+    <h2>🚀 Launch Your Own Coin on PulseDeck</h2>
+    <p class="sub">Create a coin right inside PulseDeck! You earn <strong>3% Creator Fee</strong> automatically every time anyone buys your coin.</p>
+    <input type="text" id="coinName" placeholder="Coin Name (e.g. Pulse Doge)" />
+    <input type="text" id="coinTicker" placeholder="Ticker Symbol (e.g. $PDOGE)" />
+    <textarea id="coinDesc" rows="2" placeholder="Describe your coin & why traders should buy it..."></textarea>
+    <button class="btn btn-blue" onclick="launchCoin()">Launch Coin on PulseDeck (Free)</button>
+  </div>
+
+  <!-- NATIVE LIVE COIN MARKETPLACE -->
+  <div class="card">
+    <h2>🔥 Live Coins Launched on PulseDeck</h2>
+    <p class="sub">Buy coins directly inside PulseDeck. Creators & Referrers earn fees on every trade!</p>
+    <div id="feed"><p class="sub">Loading live PulseDeck coins...</p></div>
   </div>
 
   <script>
-    let points = 100;
-    const ownerDefaultLink = "https://pump.fun";
-    let posts = JSON.parse(localStorage.getItem('pulsePosts')) || [
-      {
-        user: "PulseAdmin",
-        coin: "$SOL",
-        text: "Volume surging on Solana DEXs today. Watch breakout levels closely!",
-        link: ownerDefaultLink,
-        likes: 14
-      }
-    ];
+    const proto = "https://";
+    document.getElementById('tvChart').src = proto + "tradingview.com";
+  </script>
 
-    function renderFeed() {
+  <script type="module">
+    const p = "https://";
+    const cdn = p + "gstatic.com";
+    const { initializeApp } = await import(cdn + "firebase-app.js");
+    const { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } = await import(cdn + "firebase-auth.js");
+    const { getFirestore, doc, setDoc, getDoc, collection, addDoc, query, orderBy, onSnapshot, updateDoc, increment, serverTimestamp } = await import(cdn + "firebase-firestore.js");
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDHeCDqq6YHZ_Hbzom_vI_H5-WN53aajPs",
+      authDomain: "pulsedeck-62d16." + "firebaseapp.com",
+      projectId: "pulsedeck-62d16",
+      storageBucket: "pulsedeck-62d16.firebasestorage.app",
+      messagingSenderId: "517530949949",
+      appId: "1:517530949949:web:776304c8bbe8deb23b4d54"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Owner platform fee vault UID (set your own account UID here once you sign up!)
+    const PLATFORM_VAULT_EMAIL = "owner@pulsedeck.app";
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const refParam = urlParams.get('ref');
+    if (refParam) {
+      localStorage.setItem('pulsedeck_referrer', refParam);
+      document.getElementById('refNotice').classList.remove('hidden');
+      document.getElementById('refNameDisplay').innerText = refParam;
+    }
+
+    let currentUser = null;
+    let currentUserData = null;
+
+    window.signUpUser = async () => {
+      const username = document.getElementById('authUsername').value.trim();
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value.trim();
+      if (!username || !email || password.length < 6) return alert("Enter a username, valid email, and 6+ character password.");
+
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        const referredBy = localStorage.getItem('pulsedeck_referrer') || null;
+        await setDoc(doc(db, "users", cred.user.uid), {
+          username,
+          email,
+          referredBy,
+          balance: 1000,
+          earned: 0,
+          createdAt: serverTimestamp()
+        });
+        alert("Account created! You received 1,000 PULSE to launch & trade coins.");
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+
+    window.loginUser = async () => {
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value.trim();
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+
+    window.logoutUser = () => signOut(auth);
+
+    window.launchCoin = async () => {
+      if (!currentUser || !currentUserData) return alert("Please create a free account or log in first to launch your coin!");
+      const name = document.getElementById('coinName').value.trim();
+      const ticker = document.getElementById('coinTicker').value.trim().toUpperCase();
+      const desc = document.getElementById('coinDesc').value.trim();
+      if (!name || !ticker || !desc) return alert("Fill in Coin Name, Ticker, and Description.");
+
+      await addDoc(collection(db, "coins"), {
+        creatorUid: currentUser.uid,
+        creatorName: currentUserData.username,
+        name,
+        ticker: ticker.startsWith('$') ? ticker : '$' + ticker,
+        desc,
+        marketCap: 1000,
+        goalCap: 10000,
+        trades: 0,
+        likes: 1,
+        createdAt: serverTimestamp()
+      });
+
+      document.getElementById('coinName').value = '';
+      document.getElementById('coinTicker').value = '';
+      document.getElementById('coinDesc').value = '';
+      alert(ticker + " is now LIVE on PulseDeck! You earn 3% every time anyone buys it.");
+    };
+
+    window.buyNativeCoin = async (coinId, creatorUid, ticker) => {
+      if (!currentUser || !currentUserData) return alert("Log in or create a free account above to buy " + ticker + "!");
+      const tradeAmount = 100;
+      if ((currentUserData.balance || 0) < tradeAmount) return alert("Not enough PULSE balance!");
+
+      const creatorFee = 3; // 3% goes straight to the coin creator
+      const referralFee = 5; // 5% goes straight to the user's inviter
+      const netPump = 90; // 90% pumps the coin's market cap (2% platform fee)
+
+      // Deduct from buyer
+      await updateDoc(doc(db, "users", currentUser.uid), {
+        balance: increment(-tradeAmount)
+      });
+
+      // Pay Coin Creator automatically
+      if (creatorUid) {
+        await updateDoc(doc(db, "users", creatorUid), {
+          balance: increment(creatorFee),
+          earned: increment(creatorFee)
+        });
+      }
+
+      // Pay Locked-In Referrer automatically
+      if (currentUserData.referredBy) {
+        await updateDoc(doc(db, "users", currentUserData.referredBy), {
+          balance: increment(referralFee),
+          earned: increment(referralFee)
+        });
+      }
+
+      // Pump coin market cap
+      await updateDoc(doc(db, "coins", coinId), {
+        marketCap: increment(netPump),
+        trades: increment(1)
+      });
+
+      alert(`Bought 100 PULSE of ${ticker}! Creator earned +${creatorFee} PULSE` + (currentUserData.referredBy ? ` & your Referrer earned +${referralFee} PULSE!` : `!`));
+    };
+
+    window.likeCoin = async (coinId) => {
+      await updateDoc(doc(db, "coins", coinId), { likes: increment(1) });
+    };
+
+    window.copyInvite = () => {
+      const link = document.getElementById('myInviteLink').innerText;
+      navigator.clipboard.writeText(link);
+      alert("Copied your personal referral link:\n" + link);
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        currentUser = user;
+        onSnapshot(doc(db, "users", user.uid), (snap) => {
+          currentUserData = snap.exists() ? snap.data() : { username: "Creator", balance: 1000, earned: 0 };
+          document.getElementById('authCard').classList.add('hidden');
+          document.getElementById('profileCard').classList.remove('hidden');
+          document.getElementById('userBadge').innerText = `@${currentUserData.username}`;
+          document.getElementById('balDisplay').innerText = currentUserData.balance || 0;
+          document.getElementById('earnedDisplay').innerText = currentUserData.earned || 0;
+          document.getElementById('myInviteLink').innerText = `${window.location.origin}${window.location.pathname}?ref=${user.uid}`;
+        });
+      } else {
+        currentUser = null;
+        currentUserData = null;
+        document.getElementById('authCard').classList.remove('hidden');
+        document.getElementById('profileCard').classList.add('hidden');
+        document.getElementById('userBadge').innerText = "Guest Mode";
+      }
+    });
+
+    const q = query(collection(db, "coins"), orderBy("createdAt", "desc"));
+    onSnapshot(q, (snapshot) => {
       const feed = document.getElementById('feed');
       feed.innerHTML = '';
-      posts.forEach((p, index) => {
+      if (snapshot.empty) {
+        feed.innerHTML = '<p class="sub">No coins launched yet. Be the first creator to launch a coin above!</p>';
+        return;
+      }
+      snapshot.forEach((docSnap) => {
+        const c = docSnap.data();
+        const pct = Math.min(100, Math.round(((c.marketCap || 1000) / (c.goalCap || 10000)) * 100));
         feed.innerHTML += `
           <div class="post">
             <div class="post-head">
-              <span>@${p.user}</span>
-              <span class="coin-tag">${p.coin}</span>
+              <span>Created by <strong>@${c.creatorName}</strong></span>
+              <span class="coin-tag">${c.ticker}</span>
             </div>
-            <div class="post-body">${p.text}</div>
+            <div style="font-weight:700;font-size:0.95rem;margin-bottom:4px;">${c.name}</div>
+            <div class="post-body">${c.desc}</div>
+            <div class="stats-bar">
+              <span>MCap: <strong>${c.marketCap || 1000} PULSE</strong></span>
+              <span>Bonding Curve: <strong>${pct}%</strong></span>
+              <span>Trades: <strong>${c.trades || 0}</strong></span>
+            </div>
+            <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
             <div class="post-actions">
-              <a href="${p.link}" target="_blank" class="small-btn trade-link">Buy / Trade ↗</a>
-              <button class="small-btn like-btn" onclick="likePost(${index})">🔥 ${p.likes}</button>
+              <button class="small-btn buy-btn" onclick="buyNativeCoin('${docSnap.id}', '${c.creatorUid}', '${c.ticker}')">Buy 100 PULSE ⚡</button>
+              <button class="small-btn like-btn" onclick="likeCoin('${docSnap.id}')">🔥 ${c.likes || 1}</button>
             </div>
           </div>
         `;
       });
-    }
-
-    function addPost() {
-      const user = document.getElementById('username').value.trim() || "Trader";
-      const coin = document.getElementById('coinName').value.trim() || "$TOKEN";
-      const text = document.getElementById('insight').value.trim();
-      const link = document.getElementById('userRefLink').value.trim() || ownerDefaultLink;
-
-      if (!text) return alert("Please write a short coin insight first!");
-
-      posts.unshift({ user, coin, text, link, likes: 1 });
-      localStorage.setItem('pulsePosts', JSON.stringify(posts));
-
-      points += 25;
-      document.getElementById('userPoints').innerText = `⚡ ${points} PTS`;
-      document.getElementById('myInviteLink').innerText = `${window.location.origin}${window.location.pathname}?ref=${encodeURIComponent(user)}`;
-      document.getElementById('insight').value = '';
-      renderFeed();
-    }
-
-    function likePost(index) {
-      posts[index].likes += 1;
-      localStorage.setItem('pulsePosts', JSON.stringify(posts));
-      renderFeed();
-    }
-
-    function copyInvite() {
-      const link = document.getElementById('myInviteLink').innerText;
-      navigator.clipboard.writeText(link);
-      alert("Invite link copied: " + link);
-    }
-
-    renderFeed();
+    });
   </script>
 </body>
-      </html>
-      
+</html>
