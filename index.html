@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseDeck — Live Crypto Calls & Creator Rewards</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #151a24;
+      --accent: #00e676;
+      --accent2: #2979ff;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 14px; max-width: 600px; margin: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 10px 0 16px; border-bottom: 1px solid #1e293b; }
+    .logo { font-size: 1.4rem; font-weight: 800; color: var(--accent); letter-spacing: -0.5px; }
+    .logo span { color: #fff; }
+    .badge { background: rgba(0, 230, 118, 0.15); color: var(--accent); padding: 4px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; }
+    .card { background: var(--card); border-radius: 14px; padding: 14px; margin-top: 14px; border: 1px solid #1e293b; }
+    h2 { font-size: 1rem; margin-bottom: 10px; color: #fff; }
+    p.sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
+    .btn { display: inline-block; width: 100%; text-align: center; background: var(--accent); color: #000; font-weight: 700; padding: 11px; border-radius: 10px; text-decoration: none; border: none; cursor: pointer; font-size: 0.92rem; margin-top: 6px; }
+    .btn-blue { background: var(--accent2); color: #fff; }
+    input, textarea { width: 100%; background: #0f131a; border: 1px solid #2d3748; color: #fff; padding: 10px; border-radius: 8px; margin-bottom: 8px; font-size: 0.9rem; }
+    .chart-box { width: 100%; height: 320px; border-radius: 10px; overflow: hidden; border: 1px solid #1e293b; }
+    .post { background: #0f131a; border: 1px solid #1e293b; border-radius: 10px; padding: 12px; margin-top: 10px; }
+    .post-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+    .coin-tag { color: var(--accent); font-weight: 700; }
+    .post-body { font-size: 0.9rem; line-height: 1.4; margin-bottom: 10px; }
+    .post-actions { display: flex; gap: 8px; }
+    .small-btn { flex: 1; padding: 8px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; text-align: center; text-decoration: none; border: none; cursor: pointer; }
+    .trade-link { background: var(--accent); color: #000; }
+    .like-btn { background: #1e293b; color: #fff; }
+    .ref-box { background: #0f131a; padding: 10px; border-radius: 8px; font-size: 0.82rem; color: var(--accent); word-break: break-all; margin-bottom: 8px; border: 1px dashed #334155; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Pulse<span>Deck</span></div>
+    <div class="badge" id="userPoints">⚡ 100 PTS</div>
+  </header>
+
+  <!-- OWNER MONETIZATION BANNER (REPLACE WITH YOUR AFFILIATE LINK) -->
+  <div class="card">
+    <h2>🔥 Featured Trading Terminal</h2>
+    <p class="sub">Trade trending Solana & meme tokens fast with zero extra fees.</p>
+    <a href="https://pump.fun" target="_blank" class="btn">Trade Hot Coins Now ↗</a>
+  </div>
+
+  <!-- LIVE CHART WIDGET -->
+  <div class="card">
+    <h2>📈 Live Market Pulse</h2>
+    <div class="chart-box">
+      <iframe src="https://dexscreener.com" width="100%" height="100%" frameborder="0"></iframe>
+    </div>
+  </div>
+
+  <!-- CREATOR CALL & AFFILIATE POST BOX -->
+  <div class="card">
+    <h2>📢 Post a Coin Call & Earn</h2>
+    <p class="sub">Share your market insight and attach <strong>your own referral link</strong> so traders earn you commissions!</p>
+    <input type="text" id="username" placeholder="Your Username (e.g. CryptoKing)" />
+    <input type="text" id="coinName" placeholder="Coin Ticker (e.g. $SOL, $WIF)" />
+    <textarea id="insight" rows="2" placeholder="Write your call or market tip..."></textarea>
+    <input type="url" id="userRefLink" placeholder="Your Personal Referral Link (https://...)" />
+    <button class="btn btn-blue" onclick="addPost()">Publish Call (+25 PTS)</button>
+  </div>
+
+  <!-- COMMUNITY FEED -->
+  <div class="card">
+    <h2>💬 Live Creator Feed</h2>
+    <div id="feed"></div>
+  </div>
+
+  <!-- VIRAL REFERRAL LINK GENERATOR -->
+  <div class="card">
+    <h2>🔗 Invite Friends & Climb Leaderboard</h2>
+    <p class="sub">Share your PulseDeck invite link to grow your creator rank and boost your pinned calls.</p>
+    <div class="ref-box" id="myInviteLink">https://github.io</div>
+    <button class="btn" onclick="copyInvite()">Copy My Invite Link</button>
+  </div>
+
+  <script>
+    let points = 100;
+    const ownerDefaultLink = "https://pump.fun";
+    let posts = JSON.parse(localStorage.getItem('pulsePosts')) || [
+      {
+        user: "PulseAdmin",
+        coin: "$SOL",
+        text: "Volume surging on Solana DEXs today. Watch breakout levels closely!",
+        link: ownerDefaultLink,
+        likes: 14
+      }
+    ];
+
+    function renderFeed() {
+      const feed = document.getElementById('feed');
+      feed.innerHTML = '';
+      posts.forEach((p, index) => {
+        feed.innerHTML += `
+          <div class="post">
+            <div class="post-head">
+              <span>@${p.user}</span>
+              <span class="coin-tag">${p.coin}</span>
+            </div>
+            <div class="post-body">${p.text}</div>
+            <div class="post-actions">
+              <a href="${p.link}" target="_blank" class="small-btn trade-link">Buy / Trade ↗</a>
+              <button class="small-btn like-btn" onclick="likePost(${index})">🔥 ${p.likes}</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function addPost() {
+      const user = document.getElementById('username').value.trim() || "Trader";
+      const coin = document.getElementById('coinName').value.trim() || "$TOKEN";
+      const text = document.getElementById('insight').value.trim();
+      const link = document.getElementById('userRefLink').value.trim() || ownerDefaultLink;
+
+      if (!text) return alert("Please write a short coin insight first!");
+
+      posts.unshift({ user, coin, text, link, likes: 1 });
+      localStorage.setItem('pulsePosts', JSON.stringify(posts));
+
+      points += 25;
+      document.getElementById('userPoints').innerText = `⚡ ${points} PTS`;
+      document.getElementById('myInviteLink').innerText = `${window.location.origin}${window.location.pathname}?ref=${encodeURIComponent(user)}`;
+      document.getElementById('insight').value = '';
+      renderFeed();
+    }
+
+    function likePost(index) {
+      posts[index].likes += 1;
+      localStorage.setItem('pulsePosts', JSON.stringify(posts));
+      renderFeed();
+    }
+
+    function copyInvite() {
+      const link = document.getElementById('myInviteLink').innerText;
+      navigator.clipboard.writeText(link);
+      alert("Invite link copied: " + link);
+    }
+
+    renderFeed();
+  </script>
+</body>
+      </html>
+      
