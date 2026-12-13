@@ -2,372 +2,300 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PulseDeck — Native Social Coin Launchpad & Creator Rewards</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PulseDeck — Social Trading & Native Coin Launchpad</title>
   <style>
     :root {
-      --bg: #0b0e14;
-      --card: #151a24;
-      --accent: #00e676;
-      --accent2: #2979ff;
-      --danger: #ff5252;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
+      --bg: #000000;
+      --surface: #111315;
+      --surface2: #181a1d;
+      --border: #22252a;
+      --green: #4ade80;
+      --green-pill: #86efac;
+      --text: #ffffff;
+      --muted: #8e9299;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 14px; max-width: 600px; margin: auto; padding-bottom: 50px; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 10px 0 16px; border-bottom: 1px solid #1e293b; }
-    .logo { font-size: 1.45rem; font-weight: 800; color: var(--accent); letter-spacing: -0.5px; }
-    .logo span { color: #fff; }
-    .badge { background: rgba(0, 230, 118, 0.15); color: var(--accent); padding: 5px 11px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; }
-    .card { background: var(--card); border-radius: 14px; padding: 14px; margin-top: 14px; border: 1px solid #1e293b; }
-    h2 { font-size: 1rem; margin-bottom: 8px; color: #fff; display: flex; align-items: center; justify-content: space-between; }
-    p.sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
-    .btn { display: inline-block; width: 100%; text-align: center; background: var(--accent); color: #000; font-weight: 700; padding: 11px; border-radius: 10px; text-decoration: none; border: none; cursor: pointer; font-size: 0.9rem; margin-top: 6px; }
-    .btn-blue { background: var(--accent2); color: #fff; }
-    input, textarea { width: 100%; background: #0f131a; border: 1px solid #2d3748; color: #fff; padding: 10px; border-radius: 8px; margin-bottom: 8px; font-size: 0.9rem; }
-    .chart-box { width: 100%; height: 180px; background: #0f131a; border-radius: 10px; padding: 12px; border: 1px solid #1e293b; display: flex; flex-direction: column; justify-content: space-between; }
-    canvas { width: 100%; height: 125px; }
-    .post { background: #0f131a; border: 1px solid #1e293b; border-radius: 12px; padding: 12px; margin-top: 10px; }
-    .post-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
-    .coin-tag { color: var(--accent); font-weight: 800; font-size: 0.92rem; }
-    .post-body { font-size: 0.88rem; line-height: 1.4; margin-bottom: 8px; }
-    .stats-bar { display: flex; justify-content: space-between; background: #151a24; padding: 8px 10px; border-radius: 8px; font-size: 0.78rem; margin-bottom: 8px; color: #cbd5e1; }
-    .progress-wrap { width: 100%; height: 7px; background: #1e293b; border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
-    .progress-fill { height: 100%; background: var(--accent); transition: width 0.3s ease; }
-    .post-actions { display: flex; gap: 8px; }
-    .small-btn { flex: 1; padding: 9px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; text-align: center; border: none; cursor: pointer; }
-    .buy-btn { background: var(--accent); color: #000; }
-    .sell-btn { background: rgba(255, 82, 82, 0.18); color: var(--danger); border: 1px solid rgba(255, 82, 82, 0.35); }
-    .like-btn { background: #1e293b; color: #fff; max-width: 72px; }
-    .ref-box { background: #0f131a; padding: 10px; border-radius: 8px; font-size: 0.8rem; color: var(--accent); word-break: break-all; margin-bottom: 8px; border: 1px dashed #334155; }
-    .hidden { display: none; }
-    .row { display: flex; gap: 8px; }
-    .earn-pill { background: #0f131a; border: 1px solid #2d3748; padding: 10px; border-radius: 10px; margin-top: 8px; font-size: 0.82rem; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); max-width: 520px; margin: auto; padding-bottom: 78px; overflow-x: hidden; }
+    .hidden { display: none !important; }
+
+    /* TOP HEADER */
+    .topbar { position: sticky; top: 0; z-index: 30; background: rgba(0,0,0,0.92); backdrop-filter: blur(10px); padding: 12px 16px 8px; display: flex; justify-content: space-between; align-items: center; }
+    .top-left { display: flex; align-items: center; gap: 10px; }
+    .avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #22c55e, #3b82f6); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem; color: #000; cursor: pointer; flex-shrink: 0; border: 1.5px solid #2c3036; }
+    .bal-toggle { display: flex; align-items: center; gap: 6px; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.5px; cursor: pointer; }
+    .eye-btn { color: var(--muted); font-size: 0.95rem; }
+    .top-right { display: flex; align-items: center; gap: 12px; }
+    .deposit-pill { background: #1c1f24; color: #fff; border: 1px solid #2e3239; padding: 7px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+    .icon-btn { background: none; border: none; color: #fff; font-size: 1.15rem; cursor: pointer; }
+
+    /* FEED TABS */
+    .tabs { display: flex; align-items: center; justify-content: space-between; padding: 4px 16px 0; border-bottom: 1px solid var(--border); position: sticky; top: 56px; z-index: 25; background: var(--bg); }
+    .tab-group { display: flex; gap: 22px; }
+    .tab { padding: 10px 2px; font-size: 0.95rem; font-weight: 700; color: var(--muted); cursor: pointer; position: relative; }
+    .tab.active { color: #fff; }
+    .tab.active::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: #fff; border-radius: 3px; }
+
+    /* COMPOSER BAR */
+    .composer-trigger { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); cursor: pointer; }
+    .composer-fake-input { flex: 1; background: var(--surface); color: var(--muted); padding: 10px 14px; border-radius: 22px; font-size: 0.88rem; border: 1px solid var(--border); }
+    .post-mini-btn { background: var(--green-pill); color: #000; font-weight: 800; border: none; padding: 8px 14px; border-radius: 20px; font-size: 0.82rem; cursor: pointer; }
+
+    /* FEED POSTS (CALLOUT STYLE) */
+    .feed-item { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; gap: 11px; }
+    .feed-body { flex: 1; min-width: 0; }
+    .feed-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .feed-user { font-weight: 700; font-size: 0.92rem; display: flex; align-items: center; gap: 5px; }
+    .feed-time { color: var(--muted); font-weight: 400; font-size: 0.82rem; }
+    .feed-text { font-size: 0.92rem; line-height: 1.42; color: #f3f4f6; margin-bottom: 10px; white-space: pre-line; }
+
+    /* EMBEDDED COIN POSITION CARD (LIKE YOUR SCREENSHOT) */
+    .pos-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; cursor: pointer; }
+    .pos-left { display: flex; align-items: center; gap: 10px; }
+    .coin-icon { width: 38px; height: 38px; border-radius: 10px; background: #1e293b; border: 1px solid #334155; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem; color: var(--green); }
+    .coin-title { font-weight: 800; font-size: 0.9rem; letter-spacing: 0.2px; }
+    .coin-sub { font-size: 0.76rem; color: var(--muted); }
+    .pos-metrics { display: flex; gap: 16px; text-align: right; }
+    .metric-lbl { font-size: 0.72rem; color: var(--muted); margin-bottom: 2px; }
+    .metric-val { font-size: 0.88rem; font-weight: 800; }
+    .profit-green { color: var(--green); }
+
+    /* POST ACTION ROW */
+    .post-actions { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 0.8rem; padding-top: 2px; }
+    .act-group { display: flex; gap: 18px; align-items: center; }
+    .act-btn { background: none; border: none; color: var(--muted); font-size: 0.8rem; display: flex; align-items: center; gap: 4px; cursor: pointer; }
+    .mc-tag { color: var(--green); font-weight: 700; font-size: 0.8rem; }
+
+    /* SLIDE-OUT LEFT DRAWER (SCREENSHOT 2 & 3) */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 50; }
+    .drawer { position: fixed; top: 0; bottom: 0; left: 0; width: 82%; max-width: 320px; background: #0b0c0e; z-index: 60; padding: 20px 18px; overflow-y: auto; border-right: 1px solid var(--border); }
+    .drawer-avatar { width: 58px; height: 58px; border-radius: 50%; background: linear-gradient(135deg, #22c55e, #3b82f6); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 800; color: #000; margin-bottom: 10px; }
+    .drawer-name { font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .drawer-bio { font-size: 0.84rem; color: var(--muted); line-height: 1.4; margin-bottom: 12px; }
+    .follow-stats { display: flex; gap: 14px; font-size: 0.85rem; margin-bottom: 18px; color: var(--muted); }
+    .follow-stats strong { color: #fff; }
+    .drawer-sec { font-size: 0.78rem; color: var(--muted); margin: 14px 0 8px; font-weight: 600; }
+    .drawer-item { display: flex; align-items: center; gap: 14px; padding: 11px 4px; font-size: 1rem; font-weight: 700; color: #fff; cursor: pointer; }
+    .drawer-item span.ico { width: 24px; text-align: center; font-size: 1.1rem; }
+
+    /* PROFILE / WALLET VIEW (SCREENSHOT 4) */
+    .banner { height: 115px; background: linear-gradient(135deg, #1e1b4b, #064e3b, #111827); position: relative; padding: 12px 16px; display: flex; justify-content: flex-end; align-items: flex-start; gap: 8px; }
+    .banner-pill { background: rgba(0,0,0,0.65); border: 1px solid rgba(255,255,255,0.18); color: #fff; padding: 6px 12px; border-radius: 18px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .prof-header { padding: 0 16px 14px; position: relative; }
+    .prof-pic-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: -34px; margin-bottom: 10px; }
+    .prof-pic { width: 72px; height: 72px; border-radius: 50%; border: 3px solid #000; background: linear-gradient(135deg, #4ade80, #2563eb); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; font-weight: 800; color: #000; }
+    .stats-pill { background: var(--surface2); border: 1px solid var(--border); color: #fff; padding: 8px 14px; border-radius: 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .big-bal { font-size: 2rem; font-weight: 800; margin: 10px 0 2px; display: flex; align-items: center; gap: 8px; }
+    .pnl-sub { font-size: 0.86rem; color: var(--green); font-weight: 700; margin-bottom: 14px; }
+    .prof-tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--border); padding: 0 16px; font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+    .prof-tab { padding: 10px 2px; cursor: pointer; position: relative; }
+    .prof-tab.active { color: #fff; }
+    .prof-tab.active::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: #fff; }
+    .dual-cta { display: flex; gap: 10px; padding: 14px 16px; }
+    .cta-green { flex: 1; background: var(--green-pill); color: #000; border: none; padding: 13px; border-radius: 14px; font-weight: 800; font-size: 0.95rem; cursor: pointer; }
+    .cta-dark { flex: 1; background: var(--surface2); color: #fff; border: 1px solid var(--border); padding: 13px; border-radius: 14px; font-weight: 800; font-size: 0.95rem; cursor: pointer; }
+
+    /* MODAL */
+    .modal-wrap { position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 70; display: flex; align-items: flex-end; justify-content: center; }
+    .modal-sheet { width: 100%; max-width: 520px; background: #121417; border-top-left-radius: 20px; border-top-right-radius: 20px; padding: 18px 16px 28px; border-top: 1px solid var(--border); max-height: 90vh; overflow-y: auto; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    input, textarea, select { width: 100%; background: #090a0c; border: 1px solid #2b2f36; color: #fff; padding: 11px 12px; border-radius: 10px; margin-bottom: 10px; font-size: 0.9rem; }
+
+    /* BOTTOM NAVIGATION BAR (5 ICONS LIKE SCREENSHOT 1 & 4) */
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; max-width: 520px; margin: auto; height: 60px; background: rgba(0,0,0,0.95); border-top: 1px solid var(--border); display: flex; justify-content: space-around; align-items: center; z-index: 40; }
+    .nav-btn { background: none; border: none; color: var(--muted); font-size: 1.25rem; padding: 8px 14px; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+    .nav-btn.active { color: #fff; }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="logo">Pulse<span>Deck</span></div>
-    <div class="badge" id="userBadge">Guest Mode</div>
-  </header>
-
-  <div id="refNotice" class="card hidden" style="border-color: #00e676;">
-    <p class="sub" style="margin:0; color:#00e676;">🎉 Invited by Partner ID: <strong id="refNameDisplay"></strong> — Create an account to lock in referral bonuses!</p>
-  </div>
-
-  <!-- ACCOUNT SIGNUP / LOGIN -->
-  <div class="card" id="authCard">
-    <h2>👤 Create Your PulseDeck Account</h2>
-    <p class="sub">Get <strong>1,000 FREE Pulse Coins</strong> on signup, launch your own coins, and earn fees whenever people you invite trade!</p>
-    <input type="text" id="authUsername" placeholder="Choose Username (e.g. CryptoKing)" />
-    <input type="email" id="authEmail" placeholder="Email Address" />
-    <input type="password" id="authPassword" placeholder="Password (min 6 characters)" />
-    <div class="row">
-      <button class="btn" id="signupBtn">Create Free Account</button>
-      <button class="btn btn-blue" id="loginBtn">Log In</button>
-    </div>
-    <p class="sub" id="authStatus" style="margin-top:8px;margin-bottom:0;color:#38bdf8;"></p>
-  </div>
-
-  <!-- CREATOR & REFERRAL EARNING HUB -->
-  <div class="card hidden" id="profileCard">
-    <h2>⚡ Creator & Referral Wallet <button id="logoutBtn" style="background:none;border:none;color:#94a3b8;font-size:0.78rem;cursor:pointer;">Log Out</button></h2>
-    <div class="earn-pill">
-      <div>💰 <strong>Available Balance:</strong> <span id="balDisplay" style="color:#00e676;font-weight:800;">1,000</span> PULSE</div>
-      <div style="margin-top:4px;">🏆 <strong>Creator & Referral Earnings:</strong> <span id="earnedDisplay" style="color:#38bdf8;font-weight:800;">0</span> PULSE</div>
-    </div>
-
-    <div style="margin-top:12px;">
-      <p class="sub" style="margin-bottom:4px;">🔗 <strong>Your Locked-In Referral Link</strong> (Earn 5% of every trade your invited users make!):</p>
-      <div class="ref-box" id="myInviteLink">Loading...</div>
-      <button class="btn" id="copyBtn">Copy & Share My Referral Link</button>
-    </div>
-  </div>
-
-  <!-- NATIVE PULSEDECK BONDING CURVE CHART -->
-  <div class="card">
-    <h2>📈 PulseDeck Live Index <span id="indexPrice" style="color:#00e676;font-size:0.88rem;">+14.8% LIVE</span></h2>
-    <div class="chart-box">
-      <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:#94a3b8;">
-        <span>Platform Bonding Activity</span>
-        <span>24h Volume: <strong id="volDisplay" style="color:#fff;">12,400 PULSE</strong></span>
+  <!-- ==================== SCREEN 1: HOME CALLOUTS FEED ==================== -->
+  <div id="viewFeed">
+    <div class="topbar">
+      <div class="top-left">
+        <div class="avatar" id="topAvatar" onclick="openDrawer()">G</div>
+        <div class="bal-toggle" onclick="toggleHideBal()">
+          <span id="topBalText">$******</span>
+          <span class="eye-btn">👁️</span>
+        </div>
       </div>
-      <canvas id="pulseCanvas" width="520" height="125"></canvas>
+      <div class="top-right">
+        <button class="deposit-pill" onclick="claimDaily()">Deposit</button>
+        <button class="icon-btn" onclick="openModal('authModal')">🔔</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab-group">
+        <div class="tab active" id="tabCallouts" onclick="switchFeedTab('callouts')">Callouts</div>
+        <div class="tab" id="tabFollowing" onclick="switchFeedTab('following')">Following</div>
+        <div class="tab" id="tabBest" onclick="switchFeedTab('best')">Best</div>
+      </div>
+      <button class="icon-btn" style="font-size:1rem;color:#8e9299;" onclick="openModal('launchModal')">☰</button>
+    </div>
+
+    <!-- QUICK CALLOUT COMPOSER -->
+    <div class="composer-trigger" onclick="openModal('calloutModal')">
+      <div class="avatar" id="compAvatar" style="width:32px;height:32px;font-size:0.82rem;">G</div>
+      <div class="composer-fake-input">Post a coin callout or alpha note...</div>
+      <button class="post-mini-btn">Post</button>
+    </div>
+
+    <div id="feedContainer"></div>
+  </div>
+
+  <!-- ==================== SCREEN 2: SCREENER / LAUNCHED COINS ==================== -->
+  <div id="viewCoins" class="hidden">
+    <div class="topbar">
+      <div class="top-left"><strong style="font-size:1.15rem;">Native Coin Screener</strong></div>
+      <button class="post-mini-btn" onclick="openModal('launchModal')">+ Create Coin</button>
+    </div>
+    <div id="coinsListContainer"></div>
+  </div>
+
+  <!-- ==================== SCREEN 3: LEADERBOARD ==================== -->
+  <div id="viewLeaderboard" class="hidden">
+    <div class="topbar">
+      <div class="top-left"><strong style="font-size:1.15rem;">🏆 Top Creators & Referrers</strong></div>
+    </div>
+    <div id="leaderContainer"></div>
+  </div>
+
+  <!-- ==================== SCREEN 4: PROFILE & WALLET (MATCHING SCREENSHOT 4) ==================== -->
+  <div id="viewProfile" class="hidden">
+    <div class="banner">
+      <button class="banner-pill" onclick="copyInvite()">🎁 Invite</button>
+      <button class="banner-pill" onclick="openModal('launchModal')">+ Coin</button>
+      <button class="banner-pill" onclick="openModal('authModal')">⚙️</button>
+    </div>
+    <div class="prof-header">
+      <div class="prof-pic-row">
+        <div class="prof-pic" id="profAvatar">G</div>
+        <button class="stats-pill" onclick="switchMainTab('coins')">📊 Callout stats</button>
+      </div>
+      <div style="font-size:1.35rem;font-weight:800;margin-bottom:6px;" id="profName">Guest Trader</div>
+      <div style="font-size:0.85rem;color:#9ca3af;line-height:1.4;margin-bottom:10px;" id="profBio">
+        Spotting early meme coin moves & launching community tokens on PulseDeck. Use my invite link for bonus rewards.
+      </div>
+      <div class="follow-stats">
+        <span><strong id="profFollowing">11</strong> Following</span>
+        <span><strong id="profFollowers">2</strong> Trader followers</span>
+      </div>
+      <div class="big-bal" onclick="toggleHideBal()">
+        <span id="profBigBal">$******</span>
+        <span style="font-size:1rem;color:#8e9299;">👁️</span>
+      </div>
+      <div class="pnl-sub" id="profEarnedSub">+$0.00 Creator & Referral Earnings</div>
+    </div>
+
+    <div class="prof-tabs">
+      <div class="prof-tab active" onclick="setProfSubTab(this, 'open')">Open</div>
+      <div class="prof-tab" onclick="setProfSubTab(this, 'closed')">Closed</div>
+      <div class="prof-tab" onclick="setProfSubTab(this, 'activity')">Activity</div>
+      <div class="prof-tab" onclick="setProfSubTab(this, 'rewards')">Rewards</div>
+    </div>
+
+    <div id="profTabBody" style="padding:14px 16px;"></div>
+
+    <div class="dual-cta">
+      <button class="cta-green" onclick="claimDaily()">💲 Deposit / Claim</button>
+      <button class="cta-dark" onclick="copyInvite()">📲 Receive / Invite</button>
     </div>
   </div>
 
-  <!-- CREATE YOUR OWN COIN ON PULSEDECK -->
-  <div class="card">
-    <h2>🚀 Launch Your Own Coin on PulseDeck</h2>
-    <p class="sub">Create a coin right inside PulseDeck! You earn <strong>3% Creator Fee</strong> automatically every time anyone buys your coin.</p>
-    <input type="text" id="coinName" placeholder="Coin Name (e.g. Pulse Doge)" />
-    <input type="text" id="coinTicker" placeholder="Ticker Symbol (e.g. $PDOGE)" />
-    <textarea id="coinDesc" rows="2" placeholder="Describe your coin & why traders should buy it..."></textarea>
-    <button class="btn btn-blue" id="launchBtn">Launch Coin on PulseDeck (Free)</button>
+  <!-- ==================== SCREEN 5: SEARCH ==================== -->
+  <div id="viewSearch" class="hidden">
+    <div class="topbar">
+      <input type="text" id="searchInput" placeholder="Search coins ($PKING) or traders..." style="margin:0;" oninput="renderAll()" />
+    </div>
+    <div id="searchResults"></div>
   </div>
 
-  <!-- NATIVE LIVE COIN MARKETPLACE -->
-  <div class="card">
-    <h2>🔥 Live Coins Launched on PulseDeck</h2>
-    <p class="sub">Buy or sell coins directly inside PulseDeck. Creators & Referrers earn fees on every trade!</p>
-    <div id="feed"><p class="sub">Connecting to PulseDeck network...</p></div>
+  <!-- ==================== SLIDE-OUT SIDE DRAWER (SCREENSHOT 2 & 3) ==================== -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" onclick="closeDrawer()"></div>
+  <div id="sideDrawer" class="drawer hidden">
+    <div class="drawer-avatar" id="drawerAvatar">G</div>
+    <div class="drawer-name" id="drawerHandle">@Guest</div>
+    <div class="drawer-bio">Spotting early meme coin moves & launching community tokens on PulseDeck.</div>
+    <div class="follow-stats">
+      <span><strong>11</strong> Following</span>
+      <span><strong id="drawerFollowers">2</strong> Followers</span>
+    </div>
+
+    <div class="drawer-sec">Squad</div>
+    <div class="drawer-item" onclick="closeDrawer(); copyInvite();"><span class="ico">➕</span> Create squad (Invite)</div>
+
+    <div class="drawer-sec">Discover</div>
+    <div class="drawer-item" onclick="closeDrawer(); switchMainTab('coins');"><span class="ico">🌀</span> Screeners</div>
+    <div class="drawer-item" onclick="closeDrawer(); switchMainTab('feed'); switchFeedTab('best');"><span class="ico">📈</span> Mayhem (Trending)</div>
+    <div class="drawer-item" onclick="closeDrawer(); openModal('launchModal');"><span class="ico">🪙</span> Create a coin</div>
+    <div class="drawer-item" onclick="closeDrawer(); copyInvite();"><span class="ico">💰</span> Bounties (5% Ref Link)</div>
+
+    <div class="drawer-sec">Shortcuts</div>
+    <div class="drawer-item" onclick="closeDrawer(); switchMainTab('profile');"><span class="ico">👛</span> Wallet & Payouts</div>
+    <div class="drawer-item" onclick="closeDrawer(); openModal('authModal');"><span class="ico">⚙️</span> Account / Log Out</div>
   </div>
 
-  <script>
-    let chartPoints = [28, 34, 31, 45, 42, 58, 63, 59, 76, 84, 80, 98, 112];
-    function drawChart() {
-      const canvas = document.getElementById('pulseCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const w = canvas.width, h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
+  <!-- ==================== BOTTOM 5-ICON NAV BAR ==================== -->
+  <div class="bottom-nav">
+    <button class="nav-btn active" id="navFeed" onclick="switchMainTab('feed')">💊</button>
+    <button class="nav-btn" id="navCoins" onclick="switchMainTab('coins')">🌀</button>
+    <button class="nav-btn" id="navLeader" onclick="switchMainTab('leader')">🏆</button>
+    <button class="nav-btn" id="navProfile" onclick="switchMainTab('profile')">👛</button>
+    <button class="nav-btn" id="navSearch" onclick="switchMainTab('search')">🔍</button>
+  </div>
 
-      ctx.strokeStyle = '#1e293b';
-      ctx.lineWidth = 1;
-      for (let y = 20; y < h; y += 30) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-      }
+  <!-- ==================== MODAL 1: ACCOUNT LOGIN / SIGNUP ==================== -->
+  <div id="authModal" class="modal-wrap hidden" onclick="if(event.target===this)closeModal('authModal')">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>👤 PulseDeck Account</h3>
+        <button class="icon-btn" onclick="closeModal('authModal')">✕</button>
+      </div>
+      <div id="modalLoggedOut">
+        <p style="font-size:0.84rem;color:#8e9299;margin-bottom:10px;">Sign up to get <strong>1,000 FREE PULSE</strong>, post callouts, launch coins, and earn 5% from referrals.</p>
+        <input type="text" id="authUsername" placeholder="Choose Username (e.g. Daniel)" />
+        <input type="email" id="authEmail" placeholder="Email Address" />
+        <input type="password" id="authPassword" placeholder="Password (min 6 chars)" />
+        <div style="display:flex;gap:8px;">
+          <button class="cta-green" id="signupBtn">Create Account</button>
+          <button class="cta-dark" id="loginBtn">Log In</button>
+        </div>
+      </div>
+      <div id="modalLoggedIn" class="hidden">
+        <p style="font-size:0.88rem;margin-bottom:10px;">Signed in as <strong id="modalUserLabel" style="color:#4ade80;"></strong></p>
+        <div style="background:#090a0c;padding:10px;border-radius:10px;font-size:0.78rem;color:#4ade80;word-break:break-all;margin-bottom:10px;border:1px dashed #333;" id="modalRefBox"></div>
+        <button class="cta-green" style="width:100%;margin-bottom:8px;" onclick="copyInvite()">Copy Referral Link</button>
+        <button class="cta-dark" style="width:100%;color:#ff5252;" id="logoutBtn">Log Out</button>
+      </div>
+    </div>
+  </div>
 
-      const maxVal = Math.max(...chartPoints) + 10;
-      const minVal = Math.min(...chartPoints) - 10;
-      const stepX = w / (chartPoints.length - 1);
+  <!-- ==================== MODAL 2: POST CALLOUT ==================== -->
+  <div id="calloutModal" class="modal-wrap hidden" onclick="if(event.target===this)closeModal('calloutModal')">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>✍️ Post Coin Callout</h3>
+        <button class="icon-btn" onclick="closeModal('calloutModal')">✕</button>
+      </div>
+      <select id="calloutCoinSelect">
+        <option value="">Attach a PulseDeck Coin (Optional)</option>
+      </select>
+      <textarea id="calloutText" rows="3" placeholder="Share your alpha (e.g. 'New tek — $PKING sending to 100k MC imo')"></textarea>
+      <button class="cta-green" style="width:100%;" id="publishCalloutBtn">Publish Callout</button>
+    </div>
+  </div>
 
-      ctx.beginPath();
-      chartPoints.forEach((val, i) => {
-        const x = i * stepX;
-        const y = h - ((val - minVal) / (maxVal - minVal)) * (h - 20) - 10;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      });
-      ctx.strokeStyle = '#00e676';
-      ctx.lineWidth = 3;
-      ctx.stroke();
-
-      ctx.lineTo(w, h);
-      ctx.lineTo(0, h);
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(0, 230, 118, 0.12)';
-      ctx.fill();
-    }
-    drawChart();
-  </script>
-
-  <script type="module">
-    const host = "www." + "gstatic" + ".com/firebasejs/10.12.2/";
-    const cdn = "https://" + host;
-    const { initializeApp } = await import(cdn + "firebase-app.js");
-    const { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } = await import(cdn + "firebase-auth.js");
-    const { getFirestore, doc, setDoc, collection, addDoc, query, orderBy, onSnapshot, updateDoc, increment, serverTimestamp } = await import(cdn + "firebase-firestore.js");
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyDHeCDqq6YHZ_Hbzom_vI_H5-WN53aajPs",
-      authDomain: "pulsedeck-62d16." + "firebaseapp.com",
-      projectId: "pulsedeck-62d16",
-      storageBucket: "pulsedeck-62d16.firebasestorage.app",
-      messagingSenderId: "517530949949",
-      appId: "1:517530949949:web:776304c8bbe8deb23b4d54"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const refParam = urlParams.get('ref');
-    if (refParam) {
-      localStorage.setItem('pulsedeck_referrer', refParam);
-      document.getElementById('refNotice').classList.remove('hidden');
-      document.getElementById('refNameDisplay').innerText = refParam;
-    }
-
-    let currentUser = null;
-    let currentUserData = null;
-
-    document.getElementById('signupBtn').onclick = async () => {
-      const status = document.getElementById('authStatus');
-      const username = document.getElementById('authUsername').value.trim();
-      const email = document.getElementById('authEmail').value.trim();
-      const password = document.getElementById('authPassword').value.trim();
-      if (!username || !email || password.length < 6) {
-        return alert("Please enter a username, valid email, and password (at least 6 characters).");
-      }
-
-      status.innerText = "Creating your PulseDeck account...";
-      try {
-        const cred = await createUserWithEmailAndPassword(auth, email, password);
-        const referredBy = localStorage.getItem('pulsedeck_referrer') || null;
-        await setDoc(doc(db, "users", cred.user.uid), {
-          username,
-          email,
-          referredBy,
-          balance: 1000,
-          earned: 0,
-          createdAt: serverTimestamp()
-        });
-        status.innerText = "";
-        alert("Welcome @" + username + "! You received 1,000 PULSE.");
-      } catch (err) {
-        status.innerText = "";
-        alert("Signup notice: " + err.message);
-      }
-    };
-
-    document.getElementById('loginBtn').onclick = async () => {
-      const status = document.getElementById('authStatus');
-      const email = document.getElementById('authEmail').value.trim();
-      const password = document.getElementById('authPassword').value.trim();
-      if (!email || !password) return alert("Enter your email and password.");
-
-      status.innerText = "Logging in...";
-      try {
-        await signInWithEmailAndPassword(auth, email, password);
-        status.innerText = "";
-      } catch (err) {
-        status.innerText = "";
-        alert("Login notice: " + err.message);
-      }
-    };
-
-    document.getElementById('logoutBtn').onclick = () => signOut(auth);
-
-    document.getElementById('launchBtn').onclick = async () => {
-      if (!currentUser || !currentUserData) return alert("Please create a free account or log in first to launch your coin!");
-      const name = document.getElementById('coinName').value.trim();
-      const ticker = document.getElementById('coinTicker').value.trim().toUpperCase();
-      const desc = document.getElementById('coinDesc').value.trim();
-      if (!name || !ticker || !desc) return alert("Fill in Coin Name, Ticker, and Description.");
-
-      try {
-        await addDoc(collection(db, "coins"), {
-          creatorUid: currentUser.uid,
-          creatorName: currentUserData.username,
-          name,
-          ticker: ticker.startsWith('$') ? ticker : '$' + ticker,
-          desc,
-          marketCap: 1000,
-          goalCap: 10000,
-          trades: 0,
-          likes: 1,
-          createdAt: serverTimestamp()
-        });
-        document.getElementById('coinName').value = '';
-        document.getElementById('coinTicker').value = '';
-        document.getElementById('coinDesc').value = '';
-        alert(ticker + " is now LIVE on PulseDeck! You earn 3% every time anyone buys it.");
-      } catch (err) {
-        alert("Error launching coin: " + err.message);
-      }
-    };
-
-    window.buyNativeCoin = async (coinId, creatorUid, ticker) => {
-      if (!currentUser || !currentUserData) return alert("Log in or create a free account above to buy " + ticker + "!");
-      const tradeAmount = 100;
-      if ((currentUserData.balance || 0) < tradeAmount) return alert("Not enough PULSE balance!");
-
-      const creatorFee = 3;
-      const referralFee = 5;
-      const netPump = 90;
-
-      await updateDoc(doc(db, "users", currentUser.uid), { balance: increment(-tradeAmount) });
-
-      if (creatorUid) {
-        await updateDoc(doc(db, "users", creatorUid), { balance: increment(creatorFee), earned: increment(creatorFee) });
-      }
-      if (currentUserData.referredBy) {
-        await updateDoc(doc(db, "users", currentUserData.referredBy), { balance: increment(referralFee), earned: increment(referralFee) });
-      }
-      await updateDoc(doc(db, "coins", coinId), { marketCap: increment(netPump), trades: increment(1) });
-
-      chartPoints.push(chartPoints[chartPoints.length - 1] + 14);
-      chartPoints.shift();
-      drawChart();
-
-      alert(`Bought 100 PULSE of ${ticker}! Creator earned +${creatorFee} PULSE` + (currentUserData.referredBy ? ` & your Referrer earned +${referralFee} PULSE!` : `!`));
-    };
-
-    window.sellNativeCoin = async (coinId, ticker, currentMcap) => {
-      if (!currentUser || !currentUserData) return alert("Log in first to sell " + ticker + "!");
-      if ((currentMcap || 1000) <= 1000) return alert("Market cap is at base floor (1,000 PULSE)—buy first before selling!");
-
-      await updateDoc(doc(db, "users", currentUser.uid), { balance: increment(90) });
-      await updateDoc(doc(db, "coins", coinId), { marketCap: increment(-90), trades: increment(1) });
-
-      chartPoints.push(Math.max(20, chartPoints[chartPoints.length - 1] - 10));
-      chartPoints.shift();
-      drawChart();
-
-      alert(`Sold position in ${ticker} for +90 PULSE!`);
-    };
-
-    window.likeCoin = async (coinId) => {
-      await updateDoc(doc(db, "coins", coinId), { likes: increment(1) });
-    };
-
-    document.getElementById('copyBtn').onclick = () => {
-      const link = document.getElementById('myInviteLink').innerText;
-      navigator.clipboard.writeText(link);
-      alert("Copied your personal referral link:\n" + link);
-    };
-
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        currentUser = user;
-        onSnapshot(doc(db, "users", user.uid), (snap) => {
-          currentUserData = snap.exists() ? snap.data() : { username: "Creator", balance: 1000, earned: 0 };
-          document.getElementById('authCard').classList.add('hidden');
-          document.getElementById('profileCard').classList.remove('hidden');
-          document.getElementById('userBadge').innerText = `@${currentUserData.username}`;
-          document.getElementById('balDisplay').innerText = currentUserData.balance || 0;
-          document.getElementById('earnedDisplay').innerText = currentUserData.earned || 0;
-          document.getElementById('myInviteLink').innerText = `${window.location.origin}${window.location.pathname}?ref=${user.uid}`;
-        });
-      } else {
-        currentUser = null;
-        currentUserData = null;
-        document.getElementById('authCard').classList.remove('hidden');
-        document.getElementById('profileCard').classList.add('hidden');
-        document.getElementById('userBadge').innerText = "Guest Mode";
-      }
-    });
-
-    const q = query(collection(db, "coins"), orderBy("createdAt", "desc"));
-    onSnapshot(q, (snapshot) => {
-      const feed = document.getElementById('feed');
-      feed.innerHTML = '';
-      if (snapshot.empty) {
-        feed.innerHTML = '<p class="sub">No coins launched yet. Be the first creator to launch a coin above!</p>';
-        return;
-      }
-      snapshot.forEach((docSnap) => {
-        const c = docSnap.data();
-        const pct = Math.min(100, Math.round(((c.marketCap || 1000) / (c.goalCap || 10000)) * 100));
-        feed.innerHTML += `
-          <div class="post">
-            <div class="post-head">
-              <span>Created by <strong>@${c.creatorName}</strong></span>
-              <span class="coin-tag">${c.ticker}</span>
-            </div>
-            <div style="font-weight:700;font-size:0.95rem;margin-bottom:4px;">${c.name}</div>
-            <div class="post-body">${c.desc}</div>
-            <div class="stats-bar">
-              <span>MCap: <strong>${c.marketCap || 1000} PULSE</strong></span>
-              <span>Curve: <strong>${pct}%</strong></span>
-              <span>Trades: <strong>${c.trades || 0}</strong></span>
-            </div>
-            <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
-            <div class="post-actions">
-              <button class="small-btn buy-btn" onclick="buyNativeCoin('${docSnap.id}', '${c.creatorUid}', '${c.ticker}')">Buy 100 ⚡</button>
-              <button class="small-btn sell-btn" onclick="sellNativeCoin('${docSnap.id}', '${c.ticker}', ${c.marketCap || 1000})">Sell</button>
-              <button class="small-btn like-btn" onclick="likeCoin('${docSnap.id}')">🔥 ${c.likes || 1}</button>
-            </div>
-          </div>
-        `;
-      });
-    }, (err) => {
-      document.getElementById('feed').innerHTML = `<p class="sub" style="color:#ff5252;">Database note: ${err.message}</p>`;
-    });
-  </script>
-</body>
-</html>
+  <!-- ==================== MODAL 3: LAUNCH COIN ==================== -->
+  <div id="launchModal" class="modal-wrap hidden" onclick="if(event.target===this)closeModal('launchModal')">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>🪙 Launch Coin on PulseDeck</h3>
+        <button class="icon-btn" onclick="closeModal('launchModal')">✕</button>
+      </div>
+      <p style="font-size:0.82rem;color:#8e9299;margin-bottom:10px;">You earn <strong>3% Creator Fee</strong> automatically on every buy.</p>
+      <input type="text" id="coinName" placeholder="Coin Name (e.g. Pulse King)" />
+      <input type="text" id="coinTicker" placeholder="Ticker (e.g. $PKING)" />
+      <textarea id="coinDesc" rows="2" placeholder="Why will this coin pump?"></textarea>
+      <button class="cta-green" style="width:100%;" id="launchBtn">Launch Coin (Free)</button>
+  
