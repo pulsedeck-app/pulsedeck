@@ -17,12 +17,19 @@ import { db } from './firebase.js'
 const coinsRef = collection(db, 'coins')
 
 export async function createCoinRecord(coinData) {
-  if (!coinData || !coinData.name || !coinData.symbol) {
+  if (!coinData?.name?.trim() || !coinData?.symbol?.trim()) {
     throw new Error('Coin name and symbol are required')
   }
 
+  const name = coinData.name.trim()
+  const symbol = coinData.symbol.trim()
+
   return addDoc(coinsRef, {
     ...coinData,
+    name,
+    symbol,
+    nameLower: name.toLowerCase(),
+    symbolLower: symbol.toLowerCase(),
     createdAt: serverTimestamp()
   })
 }
