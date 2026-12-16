@@ -6,19 +6,24 @@ export default function CoinSearch() {
   const [term, setTerm] = useState('')
   const [coins, setCoins] = useState([])
   const [loading, setLoading] = useState(false)
+  const [searched, setSearched] = useState(false)
   const [error, setError] = useState('')
 
   async function search(event) {
     event.preventDefault()
     setError('')
-    setCoins([])
+    setSearched(false)
 
-    if (!term.trim()) return
+    if (!term.trim()) {
+      setCoins([])
+      return
+    }
 
     try {
       setLoading(true)
       const results = await searchCoins(term)
       setCoins(results)
+      setSearched(true)
     } catch (err) {
       setError(err.message || 'Search failed')
     } finally {
@@ -65,7 +70,7 @@ export default function CoinSearch() {
 
       {error && <p style={{ color: '#FF6B6B' }}>{error}</p>}
 
-      {!loading && term.trim() && coins.length === 0 && !error && (
+      {searched && coins.length === 0 && !error && (
         <p style={{ color: '#9CA3AF' }}>No matching tokens found.</p>
       )}
 
