@@ -4,23 +4,19 @@ import {
   getDocs,
   query,
   orderBy,
-  limit,
   startAt,
-  endAt
+  endAt,
+  limit
 } from 'firebase/firestore'
 
 import { db } from './firebase.js'
 
 const coinsRef = collection(db, 'coins')
 
-export async function searchCoins(searchTerm) {
-  const term = searchTerm.trim().toLowerCase()
-
-  if (!term) return []
-
+async function searchField(field, term) {
   const coinQuery = query(
     coinsRef,
-    orderBy('nameLower'),
+    orderBy(field),
     startAt(term),
     endAt(term + '\uf8ff'),
     limit(30)
@@ -32,4 +28,21 @@ export async function searchCoins(searchTerm) {
     id: item.id,
     ...item.data()
   }))
-  }
+}
+
+export async function searchCoins(searchTerm) {
+  const term = searchTerm.trim().toLowerCase()
+
+  if (!term) return []
+
+  const [nameResults, symbolResults] = await Promise.all([
+    searchField('nameLower', term),
+    searchField('symbolLower', term)
+  ])
+
+  const combined = [...nameResults, ...symbolResults]
+
+  return Array.from(
+    new Map(combined.map(coin => [coin.id, coin])).values()
+  )
+}
