@@ -1,4 +1,3 @@
-
 import {
   Connection,
   PublicKey,
@@ -34,6 +33,13 @@ export function setNetwork(network) {
 export function getConnection() {
   return new Connection(
     NETWORKS[currentNetwork].rpc,
+    'confirmed'
+  )
+}
+
+export function getDevnetConnection() {
+  return new Connection(
+    NETWORKS.devnet.rpc,
     'confirmed'
   )
 }
