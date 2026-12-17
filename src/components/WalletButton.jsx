@@ -1,11 +1,10 @@
-
 import { useState } from 'react'
 import {
   connectWallet,
   disconnectWallet
 } from '../wallet.js'
 
-export default function WalletButton() {
+export default function WalletButton({ onWalletChange }) {
   const [wallet, setWallet] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -17,6 +16,10 @@ export default function WalletButton() {
 
       const result = await connectWallet(name)
       setWallet(result)
+
+      if (onWalletChange) {
+        onWalletChange(result.publicKey)
+      }
     } catch (err) {
       setError(err.message || 'Wallet connection failed')
     } finally {
@@ -28,6 +31,11 @@ export default function WalletButton() {
     try {
       await disconnectWallet(wallet.walletName)
       setWallet(null)
+
+      if (onWalletChange) {
+        onWalletChange(null)
+      }
+
       setError('')
     } catch (err) {
       setError(err.message || 'Disconnect failed')
@@ -91,4 +99,4 @@ const buttonStyle = {
   background: '#1A1F2B',
   color: '#00E676',
   cursor: 'pointer'
-          }
+}
