@@ -5,6 +5,7 @@ import WalletButton from './components/WalletButton.jsx'
 import AuthForm from './components/AuthForm.jsx'
 import AuthStatus from './components/AuthStatus.jsx'
 import CoinFeed from './components/CoinFeed.jsx'
+import CoinSearch from './components/CoinSearch.jsx'
 import { watchAuthState } from './auth.js'
 import { getDevnetConnection } from './solana.js'
 
@@ -180,9 +181,7 @@ export default function App() {
         </div>
 
         {activeTab === 'Search' && (
-          <div style={cardStyle}>
-            Search tokens and traders coming soon.
-          </div>
+          <CoinSearch />
         )}
 
         {activeTab === 'Account' && (
