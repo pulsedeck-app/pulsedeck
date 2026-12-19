@@ -155,9 +155,11 @@ export default function App() {
           </div>
         )}
 
-        {activeTab === 'Wallet' && (
+        <div style={{
+          display: activeTab === 'Wallet' ? 'block' : 'none'
+        }}>
           <WalletButton onWalletChange={setWalletAddress} />
-        )}
+        </div>
 
         {activeTab === 'Search' && (
           <div style={cardStyle}>
@@ -224,4 +226,4 @@ const cardStyle = {
 const mutedStyle = {
   color: '#9CA3AF',
   lineHeight: 1.6
-            }
+}
