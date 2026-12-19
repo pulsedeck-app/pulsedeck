@@ -1,9 +1,13 @@
+
 import { useEffect, useState } from 'react'
 import { PublicKey, LAMPORTS_PER_SOL } from '@solana/web3.js'
 import WalletButton from './components/WalletButton.jsx'
+import AuthForm from './components/AuthForm.jsx'
+import AuthStatus from './components/AuthStatus.jsx'
+import { watchAuthState } from './auth.js'
 import { getDevnetConnection } from './solana.js'
 
-const tabs = ['Feed', 'Markets', 'Leaderboard', 'Wallet', 'Search']
+const tabs = ['Feed', 'Markets', 'Leaderboard', 'Wallet', 'Search', 'Account']
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('Feed')
@@ -12,6 +16,17 @@ export default function App() {
   const [solBalance, setSolBalance] = useState(0)
   const [balanceLoading, setBalanceLoading] = useState(false)
   const [balanceError, setBalanceError] = useState('')
+  const [authUser, setAuthUser] = useState(null)
+  const [authLoading, setAuthLoading] = useState(true)
+
+  useEffect(() => {
+    const unsubscribe = watchAuthState(user => {
+      setAuthUser(user)
+      setAuthLoading(false)
+    })
+
+    return unsubscribe
+  }, [])
 
   useEffect(() => {
     if (!walletAddress) {
@@ -166,6 +181,20 @@ export default function App() {
             Search tokens and traders coming soon.
           </div>
         )}
+
+        {activeTab === 'Account' && (
+          <div style={{ marginTop: 16 }}>
+            {authLoading ? (
+              <p style={{ color: '#9CA3AF' }}>
+                Checking account...
+              </p>
+            ) : authUser ? (
+              <AuthStatus />
+            ) : (
+              <AuthForm />
+            )}
+          </div>
+        )}
       </section>
 
       <nav style={{
@@ -188,7 +217,8 @@ export default function App() {
               ...buttonStyle,
               background: 'transparent',
               color: activeTab === tab ? '#00E676' : '#9CA3AF',
-              fontSize: 11
+              fontSize: 10,
+              padding: '10px 5px'
             }}
           >
             {tab}
