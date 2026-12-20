@@ -7,6 +7,8 @@ import AuthStatus from './components/AuthStatus.jsx'
 import CreateCoinForm from './components/CreateCoinForm.jsx'
 import CoinFeed from './components/CoinFeed.jsx'
 import CoinSearch from './components/CoinSearch.jsx'
+import CalloutForm from './components/CalloutForm.jsx'
+import CalloutFeed from './components/CalloutFeed.jsx'
 import { watchAuthState } from './auth.js'
 import { getDevnetConnection } from './solana.js'
 
@@ -159,7 +161,15 @@ export default function App() {
               </p>
             </div>
 
-            <CoinFeed />
+            <section style={{ marginTop: 24 }}>
+              <h3 style={sectionHeadingStyle}>Latest Tokens</h3>
+              <CoinFeed />
+            </section>
+
+            <section style={{ marginTop: 28 }}>
+              <h3 style={sectionHeadingStyle}>Community Callouts</h3>
+              <CalloutFeed />
+            </section>
           </>
         )}
 
@@ -186,7 +196,11 @@ export default function App() {
         )}
 
         {activeTab === 'Account' && (
-          <div style={{ marginTop: 16 }}>
+          <div style={{
+            marginTop: 16,
+            display: 'grid',
+            gap: 18
+          }}>
             {authLoading ? (
               <p style={{ color: '#9CA3AF' }}>
                 Checking account...
@@ -195,6 +209,7 @@ export default function App() {
               <>
                 <AuthStatus />
                 <CreateCoinForm user={authUser} />
+                <CalloutForm user={authUser} />
               </>
             ) : (
               <AuthForm />
@@ -262,4 +277,10 @@ const cardStyle = {
 const mutedStyle = {
   color: '#9CA3AF',
   lineHeight: 1.6
+}
+
+const sectionHeadingStyle = {
+  margin: '0 0 12px',
+  fontSize: 16,
+  color: '#F5F7FA'
 }
