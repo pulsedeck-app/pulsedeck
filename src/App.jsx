@@ -4,6 +4,7 @@ import { PublicKey, LAMPORTS_PER_SOL } from '@solana/web3.js'
 import WalletButton from './components/WalletButton.jsx'
 import AuthForm from './components/AuthForm.jsx'
 import AuthStatus from './components/AuthStatus.jsx'
+import CreateCoinForm from './components/CreateCoinForm.jsx'
 import CoinFeed from './components/CoinFeed.jsx'
 import CoinSearch from './components/CoinSearch.jsx'
 import { watchAuthState } from './auth.js'
@@ -191,7 +192,10 @@ export default function App() {
                 Checking account...
               </p>
             ) : authUser ? (
-              <AuthStatus />
+              <>
+                <AuthStatus />
+                <CreateCoinForm user={authUser} />
+              </>
             ) : (
               <AuthForm />
             )}
