@@ -1,19 +1,62 @@
-
 import { useEffect, useState } from 'react'
 import { watchAuthState, logoutUser } from '../auth.js'
+import {
+  getUserProfile,
+  createUserProfile
+} from '../userService.js'
 
 export default function AuthStatus() {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [profileMessage, setProfileMessage] = useState('')
 
   useEffect(() => {
-    const unsubscribe = watchAuthState(currentUser => {
+    let cancelled = false
+    let authChange = 0
+    let handledUid = null
+
+    const unsubscribe = watchAuthState(async currentUser => {
+      const currentChange = ++authChange
+
       setUser(currentUser)
       setLoading(false)
+      setError('')
+      setProfileMessage('')
+
+      if (!currentUser) {
+        handledUid = null
+        return
+      }
+
+      if (handledUid === currentUser.uid) {
+        return
+      }
+
+      handledUid = currentUser.uid
+      setProfileMessage('Setting up your profile...')
+
+      try {
+        const profile = await getUserProfile(currentUser.uid)
+
+        if (!profile) {
+          await createUserProfile(currentUser)
+        }
+
+        if (!cancelled && currentChange === authChange) {
+          setProfileMessage('Profile ready.')
+        }
+      } catch (err) {
+        if (!cancelled && currentChange === authChange) {
+          setProfileMessage('Could not set up your profile.')
+        }
+      }
     })
 
-    return unsubscribe
+    return () => {
+      cancelled = true
+      unsubscribe()
+    }
   }, [])
 
   async function logout() {
@@ -41,6 +84,12 @@ export default function AuthStatus() {
     }}>
       <p style={{ color: '#00E676' }}>Account connected</p>
       <p>{user.email}</p>
+
+      {profileMessage && (
+        <p style={{ color: '#9CA3AF' }}>
+          {profileMessage}
+        </p>
+      )}
 
       <button onClick={logout} style={{
         padding: 11,
