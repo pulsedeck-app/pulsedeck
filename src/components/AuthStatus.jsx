@@ -4,6 +4,10 @@ import {
   getUserProfile,
   createUserProfile
 } from '../userService.js'
+import {
+  getSavedReferral,
+  clearSavedReferral
+} from '../referral.js'
 
 export default function AuthStatus() {
   const [user, setUser] = useState(null)
@@ -40,7 +44,8 @@ export default function AuthStatus() {
         const profile = await getUserProfile(currentUser.uid)
 
         if (!profile) {
-          await createUserProfile(currentUser)
+          await createUserProfile(currentUser, getSavedReferral())
+          clearSavedReferral()
         }
 
         if (!cancelled && currentChange === authChange) {
