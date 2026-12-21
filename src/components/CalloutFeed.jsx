@@ -1,9 +1,11 @@
 
 import { useEffect, useState } from 'react'
 import { watchLatestCallouts } from '../calloutService.js'
+import { watchLatestCoins } from '../coinService.js'
 
 export default function CalloutFeed() {
   const [callouts, setCallouts] = useState([])
+  const [coinNames, setCoinNames] = useState({})
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
@@ -17,6 +19,23 @@ export default function CalloutFeed() {
       err => {
         setError(err.message || 'Could not load callouts')
         setLoading(false)
+      }
+    )
+
+    return unsubscribe
+  }, [])
+
+  useEffect(() => {
+    const unsubscribe = watchLatestCoins(
+      coins => {
+        const lookup = {}
+
+        coins.forEach(coin => {
+          lookup[coin.id] =
+            `${coin.name || 'Unnamed Token'} (${coin.symbol || 'N/A'})`
+        })
+
+        setCoinNames(lookup)
       }
     )
 
@@ -48,7 +67,7 @@ export default function CalloutFeed() {
           </p>
 
           <small style={{ color: '#9CA3AF' }}>
-            Token: {callout.coinId}
+            Token: {coinNames[callout.coinId] || callout.coinId}
           </small>
         </article>
       ))}
