@@ -1,4 +1,3 @@
-
 import {
   doc,
   getDoc,
@@ -8,7 +7,7 @@ import {
 
 import { db } from './firebase.js'
 
-export async function createUserProfile(user) {
+export async function createUserProfile(user, referredBy) {
   if (!user?.uid) {
     throw new Error('A valid signed-in user is required')
   }
@@ -17,7 +16,7 @@ export async function createUserProfile(user) {
   const existing = await getDoc(userRef)
 
   if (!existing.exists()) {
-    await setDoc(userRef, {
+    const profileData = {
       uid: user.uid,
       email: user.email || '',
       walletAddress: null,
@@ -25,7 +24,25 @@ export async function createUserProfile(user) {
       bio: '',
       avatar: '',
       createdAt: serverTimestamp()
-    })
+    }
+
+    const validReferral =
+      typeof referredBy === 'string' &&
+      /^[A-Za-z0-9_-]{1,128}$/.test(referredBy) &&
+      referredBy !== user.uid
+
+    if (validReferral) {
+      try {
+        await setDoc(userRef, {
+          ...profileData,
+          referredBy
+        })
+      } catch {
+        await setDoc(userRef, profileData)
+      }
+    } else {
+      await setDoc(userRef, profileData)
+    }
   }
 
   return userRef
