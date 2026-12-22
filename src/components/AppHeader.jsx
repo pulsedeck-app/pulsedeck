@@ -44,7 +44,7 @@ export default function AppHeader({
               ? 'Loading...'
               : walletAddress
                 ? `${Number(solBalance || 0).toFixed(2)} SOL`
-                : 'Connect wallet'}
+                : 'Connect'}
           </div>
         </div>
       </div>
@@ -56,7 +56,7 @@ export default function AppHeader({
           disabled
           aria-label="Deposit coming soon"
         >
-          Deposit · Soon
+          Deposit
         </button>
 
         <button
