@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 import { searchCoins } from '../searchService.js'
 
@@ -32,59 +31,45 @@ export default function CoinSearch() {
   }
 
   return (
-    <section style={{
-      display: 'grid',
-      gap: 12,
-      color: '#F5F7FA'
-    }}>
-      <form onSubmit={search} style={{
-        display: 'flex',
-        gap: 8
-      }}>
+    <section className="pd-form">
+      <form onSubmit={search} className="pd-search-row">
         <input
           value={term}
           onChange={event => setTerm(event.target.value)}
           placeholder="Search tokens..."
-          style={{
-            flex: 1,
-            minWidth: 0,
-            padding: 12,
-            borderRadius: 9,
-            border: '1px solid #283040',
-            background: '#11141B',
-            color: '#F5F7FA'
-          }}
+          className="pd-input"
         />
 
-        <button disabled={loading} style={{
-          padding: '0 16px',
-          border: 0,
-          borderRadius: 9,
-          background: '#00E676',
-          color: '#05070A',
-          fontWeight: 'bold'
-        }}>
+        <button
+          type="submit"
+          disabled={loading}
+          className="pd-primary-button"
+        >
           {loading ? '...' : 'Search'}
         </button>
       </form>
 
-      {error && <p style={{ color: '#FF6B6B' }}>{error}</p>}
+      {error && (
+        <p style={{ color: '#FF6B6B' }}>
+          {error}
+        </p>
+      )}
 
       {searched && coins.length === 0 && !error && (
-        <p style={{ color: '#9CA3AF' }}>No matching tokens found.</p>
+        <p className="pd-muted-text">
+          No matching tokens found.
+        </p>
       )}
 
       {coins.map(coin => (
-        <article key={coin.id} style={{
-          padding: 14,
-          borderRadius: 12,
-          border: '1px solid #1A1F2B',
-          background: '#11141B'
-        }}>
-          <strong>{coin.name || 'Unnamed Token'}</strong>
-          <p style={{ color: '#00E676', marginBottom: 0 }}>
+        <article key={coin.id} className="pd-card">
+          <div className="pd-coin-name">
+            {coin.name || 'Unnamed Token'}
+          </div>
+
+          <div className="pd-coin-symbol">
             {coin.symbol || 'N/A'}
-          </p>
+          </div>
         </article>
       ))}
     </section>
