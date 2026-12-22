@@ -1,6 +1,8 @@
-
 import { useEffect, useState } from 'react'
 import { PublicKey, LAMPORTS_PER_SOL } from '@solana/web3.js'
+
+import AppHeader from './components/AppHeader.jsx'
+import BottomNav from './components/BottomNav.jsx'
 import WalletButton from './components/WalletButton.jsx'
 import AuthForm from './components/AuthForm.jsx'
 import AuthStatus from './components/AuthStatus.jsx'
@@ -9,10 +11,9 @@ import CoinFeed from './components/CoinFeed.jsx'
 import CoinSearch from './components/CoinSearch.jsx'
 import CalloutForm from './components/CalloutForm.jsx'
 import CalloutFeed from './components/CalloutFeed.jsx'
+
 import { watchAuthState } from './auth.js'
 import { getDevnetConnection } from './solana.js'
-
-const tabs = ['Feed', 'Markets', 'Leaderboard', 'Wallet', 'Search', 'Account']
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('Feed')
@@ -80,207 +81,147 @@ export default function App() {
   }, [walletAddress])
 
   return (
-    <main style={{
-      minHeight: '100vh',
-      background: '#05070A',
-      color: '#F5F7FA',
-      fontFamily: 'Arial, sans-serif',
-      padding: '18px 16px 90px'
-    }}>
-      <header style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center'
-      }}>
-        <h2 style={{ color: '#00E676' }}>
-          PulseDeck<span style={{ color: '#38BDF8' }}>.</span>
-        </h2>
+    <main className="pd-app">
+      <AppHeader
+        walletAddress={walletAddress}
+        solBalance={solBalance}
+        balanceLoading={balanceLoading}
+        authUser={authUser}
+        onOpenAccount={() => setActiveTab('Account')}
+      />
 
-        <button
-          onClick={() => setActiveTab('Wallet')}
-          style={buttonStyle}
-        >
-          Connect Wallet
-        </button>
-      </header>
+      <div
+        style={{
+          display: activeTab === 'Wallet' ? 'block' : 'none',
+          marginBottom: 20
+        }}
+      >
+        <WalletButton onWalletChange={setWalletAddress} />
 
-      <section style={{
-        background: '#11141B',
-        border: '1px solid #1A1F2B',
-        borderRadius: 16,
-        padding: 18,
-        marginTop: 24
-      }}>
-        <small style={{ color: '#9CA3AF' }}>
-          Your SOL Balance (Devnet)
-        </small>
+        {balanceError && (
+          <p style={{ color: '#FF6B6B' }}>
+            {balanceError}
+          </p>
+        )}
+      </div>
 
-        <h1>
-          {balanceLoading
-            ? 'Loading...'
-            : `${solBalance.toFixed(2)} SOL`}
-        </h1>
+      {activeTab === 'Feed' && (
+        <section>
+          <div className="pd-tabs">
+            {['Callouts', 'Following', 'Best'].map(item => (
+              <button
+                key={item}
+                type="button"
+                className={`pd-tab ${
+                  feedTab === item ? 'pd-tab-active' : ''
+                }`}
+                onClick={() => setFeedTab(item)}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
 
-        <p style={{ color: '#9CA3AF' }}>
-          {!walletAddress
-            ? 'Connect your wallet to get started.'
-            : balanceError
-              ? balanceError
-              : 'Balance from your connected Devnet wallet.'}
-        </p>
-      </section>
+          {feedTab === 'Callouts' && (
+            <>
+              <div className="pd-new-callouts">
+                <span className="pd-new-callouts-label">
+                  New callouts
+                </span>
+                <span className="pd-muted-text">
+                  Community updates
+                </span>
+              </div>
 
-      <section style={{ marginTop: 28 }}>
-        <h2>{activeTab}</h2>
+              <h3 className="pd-section-title">
+                Community Callouts
+              </h3>
 
-        {activeTab === 'Feed' && (
-          <>
-            <div style={rowStyle}>
-              {['Callouts', 'Following', 'Best'].map(item => (
-                <button
-                  key={item}
-                  onClick={() => setFeedTab(item)}
-                  style={{
-                    ...buttonStyle,
-                    color: feedTab === item ? '#00E676' : '#9CA3AF'
-                  }}
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
-
-            <div style={cardStyle}>
-              <h3>Welcome to PulseDeck</h3>
-              <p style={mutedStyle}>
-                Discover Solana tokens, follow traders
-                and share your market insights.
-              </p>
-              <p style={{ color: '#00E676' }}>
-                Your trading community starts here.
-              </p>
-            </div>
-
-            <section style={{ marginTop: 24 }}>
-              <h3 style={sectionHeadingStyle}>Latest Tokens</h3>
-              <CoinFeed />
-            </section>
-
-            <section style={{ marginTop: 28 }}>
-              <h3 style={sectionHeadingStyle}>Community Callouts</h3>
               <CalloutFeed />
-            </section>
-          </>
-        )}
 
-        {activeTab === 'Markets' && (
-          <div style={cardStyle}>
-            Solana token markets coming soon.
-          </div>
-        )}
+              <section style={{ marginTop: 26 }}>
+                <h3 className="pd-section-title">
+                  Latest Tokens
+                </h3>
 
-        {activeTab === 'Leaderboard' && (
-          <div style={cardStyle}>
-            Trader rankings coming soon.
-          </div>
-        )}
+                <CoinFeed />
+              </section>
+            </>
+          )}
 
-        <div style={{
-          display: activeTab === 'Wallet' ? 'block' : 'none'
-        }}>
-          <WalletButton onWalletChange={setWalletAddress} />
-        </div>
-
-        {activeTab === 'Search' && (
-          <CoinSearch />
-        )}
-
-        {activeTab === 'Account' && (
-          <div style={{
-            marginTop: 16,
-            display: 'grid',
-            gap: 18
-          }}>
-            {authLoading ? (
-              <p style={{ color: '#9CA3AF' }}>
-                Checking account...
+          {feedTab === 'Following' && (
+            <div className="pd-card">
+              <p className="pd-coming-soon">
+                Following feed coming soon.
               </p>
-            ) : authUser ? (
-              <>
-                <AuthStatus />
-                <CreateCoinForm user={authUser} />
-                <CalloutForm user={authUser} />
-              </>
-            ) : (
-              <AuthForm />
-            )}
-          </div>
-        )}
-      </section>
+            </div>
+          )}
 
-      <nav style={{
-        position: 'fixed',
-        bottom: 0,
-        left: 0,
-        right: 0,
-        display: 'flex',
-        justifyContent: 'space-around',
-        background: '#11141B',
-        borderTop: '1px solid #1A1F2B',
-        padding: '14px 4px',
-        paddingBottom: 'max(14px, env(safe-area-inset-bottom))'
-      }}>
-        {tabs.map(tab => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
-            style={{
-              ...buttonStyle,
-              background: 'transparent',
-              color: activeTab === tab ? '#00E676' : '#9CA3AF',
-              fontSize: 10,
-              padding: '10px 5px'
-            }}
-          >
-            {tab}
-          </button>
-        ))}
-      </nav>
+          {feedTab === 'Best' && (
+            <div className="pd-card">
+              <p className="pd-coming-soon">
+                Best callouts coming soon.
+              </p>
+            </div>
+          )}
+        </section>
+      )}
+
+      {activeTab === 'Markets' && (
+        <section>
+          <h3 className="pd-section-title">Markets</h3>
+
+          <div className="pd-card">
+            <p className="pd-coming-soon">
+              Solana token markets coming soon.
+            </p>
+          </div>
+        </section>
+      )}
+
+      {activeTab === 'Leaderboard' && (
+        <section>
+          <h3 className="pd-section-title">Leaderboard</h3>
+
+          <div className="pd-card">
+            <p className="pd-coming-soon">
+              Trader rankings coming soon.
+            </p>
+          </div>
+        </section>
+      )}
+
+      {activeTab === 'Search' && (
+        <section>
+          <h3 className="pd-section-title">Search Tokens</h3>
+          <CoinSearch />
+        </section>
+      )}
+
+      {activeTab === 'Account' && (
+        <section className="pd-form">
+          <h3 className="pd-section-title">Account</h3>
+
+          {authLoading ? (
+            <p className="pd-muted-text">
+              Checking account...
+            </p>
+          ) : authUser ? (
+            <>
+              <AuthStatus />
+              <CreateCoinForm user={authUser} />
+              <CalloutForm user={authUser} />
+            </>
+          ) : (
+            <AuthForm />
+          )}
+        </section>
+      )}
+
+      <BottomNav
+        activeTab={activeTab}
+        onChange={setActiveTab}
+      />
     </main>
   )
-}
-
-const buttonStyle = {
-  background: '#1A1F2B',
-  color: '#F5F7FA',
-  border: '1px solid #283040',
-  borderRadius: 10,
-  padding: '10px 12px',
-  cursor: 'pointer',
-  userSelect: 'none'
-}
-
-const rowStyle = {
-  display: 'flex',
-  gap: 8,
-  overflowX: 'auto'
-}
-
-const cardStyle = {
-  background: '#11141B',
-  border: '1px solid #1A1F2B',
-  borderRadius: 14,
-  padding: 18,
-  marginTop: 16
-}
-
-const mutedStyle = {
-  color: '#9CA3AF',
-  lineHeight: 1.6
-}
-
-const sectionHeadingStyle = {
-  margin: '0 0 12px',
-  fontSize: 16,
-  color: '#F5F7FA'
 }
