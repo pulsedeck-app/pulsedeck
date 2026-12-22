@@ -44,27 +44,53 @@ export default function CoinFeed() {
 
   return (
     <section>
-      {coins.map(coin => (
-        <article key={coin.id} className="pd-card">
-          <div className="pd-coin-name">
-            {coin.name || 'Unnamed Token'}
-          </div>
+      {coins.map(coin => {
+        const coinName = coin.name || 'Unnamed Token'
+        const coinSymbol = coin.symbol || 'N/A'
+        const coinLetter = coinSymbol.charAt(0).toUpperCase()
 
-          <div className="pd-coin-symbol">
-            {coin.symbol || 'N/A'}
-          </div>
+        return (
+          <article key={coin.id}>
+            <div className="pd-coin-card">
+              <div className="pd-coin-tile">
+                {coinLetter}
+              </div>
 
-          <p className="pd-muted-text">
-            {coin.description || 'No description available.'}
-          </p>
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <div className="pd-coin-name">
+                  {coinName}
+                </div>
 
-          {coin.mintAddress && (
-            <p className="pd-muted-text">
-              Mint: {coin.mintAddress}
-            </p>
-          )}
-        </article>
-      ))}
+                <div className="pd-coin-symbol">
+                  {coinSymbol}
+                </div>
+
+                <p
+                  className="pd-muted-text"
+                  style={{
+                    overflowWrap: 'anywhere',
+                    whiteSpace: 'normal'
+                  }}
+                >
+                  {coin.description || 'No description available.'}
+                </p>
+
+                {coin.mintAddress && (
+                  <p
+                    className="pd-muted-text"
+                    style={{
+                      overflowWrap: 'anywhere',
+                      whiteSpace: 'normal'
+                    }}
+                  >
+                    Mint: {coin.mintAddress}
+                  </p>
+                )}
+              </div>
+            </div>
+          </article>
+        )
+      })}
     </section>
   )
 }
