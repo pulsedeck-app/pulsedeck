@@ -104,68 +104,117 @@ export default function CalloutFeed() {
       {callouts.map(callout => {
         const coin = coinNames[callout.coinId]
         const userLabel = getUserLabel(callout.userId)
+        const coinSymbol = coin?.symbol || '—'
+        const coinLetter =
+          coinSymbol !== '—'
+            ? coinSymbol.charAt(0).toUpperCase()
+            : '?'
 
         return (
-          <article key={callout.id} className="pd-card">
-            <div className="pd-post-header">
-              <div className="pd-avatar">
-                {userLabel === 'User' ? 'U' : userLabel.slice(5, 6).toUpperCase()}
-              </div>
-
-              <div className="pd-post-user">
-                <div className="pd-post-name">
-                  {userLabel}
-                </div>
-
-                <div className="pd-post-time">
-                  {getRelativeTime(callout.createdAt)}
-                </div>
-              </div>
+          <article key={callout.id} className="pd-post">
+            <div className="pd-post-avatar">
+              {userLabel === 'User'
+                ? 'U'
+                : userLabel.slice(5, 6).toUpperCase()}
             </div>
 
-            <p className="pd-post-message">
-              {callout.message}
-            </p>
+            <div className="pd-post-content">
+              <div className="pd-post-topline">
+                <div className="pd-post-user">
+                  <div className="pd-post-name">
+                    {userLabel}
+                  </div>
 
-            <div className="pd-coin-card">
-              <div>
-                <div className="pd-coin-name">
-                  {coin?.name || 'Token unavailable'}
+                  <div className="pd-post-time">
+                    {getRelativeTime(callout.createdAt)}
+                  </div>
                 </div>
 
-                <div className="pd-coin-symbol">
-                  {coin?.symbol || '—'}
+                <div className="pd-post-menu">
+                  <button
+                    type="button"
+                    className="pd-post-icon"
+                    disabled
+                    aria-label="More options coming soon"
+                  >
+                    ⋯
+                  </button>
+
+                  <button
+                    type="button"
+                    className="pd-post-icon"
+                    disabled
+                    aria-label="Share coming soon"
+                  >
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="18" cy="5" r="3" />
+                      <circle cx="6" cy="12" r="3" />
+                      <circle cx="18" cy="19" r="3" />
+                      <path d="m8.7 10.7 6.6-4.4" />
+                      <path d="m8.7 13.3 6.6 4.4" />
+                    </svg>
+                  </button>
                 </div>
               </div>
-            </div>
 
-            <div className="pd-post-actions">
-              <button
-                type="button"
-                className="pd-post-action"
-                disabled
-                aria-label="Likes coming soon"
-              >
-                ♡ <span>Soon</span>
-              </button>
+              <p className="pd-post-message">
+                {callout.message}
+              </p>
 
-              <button
-                type="button"
-                className="pd-post-action"
-                disabled
-                aria-label="Comments coming soon"
-              >
-                <span>◯</span> <span>Soon</span>
-              </button>
+              <div className="pd-coin-card">
+                <div className="pd-coin-tile">
+                  {coinLetter}
+                </div>
 
-              <button
-                type="button"
-                className="pd-post-action"
-                disabled
-                aria-label="Views coming soon"
-              >
-                <span>◉</span> <span>Soon</span>
-              </button>
+                <div>
+                  <div className="pd-coin-name">
+                    {coin?.name || 'Token unavailable'}
+                  </div>
+
+                  <div className="pd-coin-symbol">
+                    {coinSymbol}
+                  </div>
+                </div>
+              </div>
+
+              <div className="pd-post-actions">
+                <button
+                  type="button"
+                  className="pd-post-action"
+                  disabled
+                  aria-label="Likes coming soon"
+                >
+                  ♡ <span>Soon</span>
+                </button>
+
+                <button
+                  type="button"
+                  className="pd-post-action"
+                  disabled
+                  aria-label="Comments coming soon"
+                >
+                  <span>◯</span> <span>Soon</span>
+                </button>
+
+                <button
+                  type="button"
+                  className="pd-post-action"
+                  disabled
+                  aria-label="Views coming soon"
+                >
+                  <span>◉</span> <span>Soon</span>
+                </button>
+              </div>
             </div>
           </article>
         )
