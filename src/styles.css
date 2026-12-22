@@ -602,3 +602,25 @@ textarea {
     height: 66px;
   }
 }
+
+/* Compact coin cards */
+
+.pd-coin-card {
+  gap: 10px;
+  min-height: 0;
+  margin-bottom: 12px;
+  padding: 9px 10px;
+  border-radius: 13px;
+}
+
+.pd-coin-tile {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  font-size: 23px;
+}
+
+.pd-pill-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
