@@ -624,3 +624,82 @@ textarea {
   opacity: 0.55;
   cursor: not-allowed;
 }
+
+/* Profile header */
+
+.pd-profile {
+  margin-bottom: 18px;
+}
+
+.pd-profile-banner {
+  position: relative;
+  height: 110px;
+  margin-bottom: 44px;
+  border: 1px solid #1A382B;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #0F3A29, #0B1A14 60%, #05070A);
+}
+
+.pd-profile-avatar {
+  position: absolute;
+  bottom: -38px;
+  left: 16px;
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #05070A;
+  border-radius: 50%;
+  background: #1A3026;
+  color: #00E676;
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.pd-profile-info {
+  margin-bottom: 16px;
+}
+
+.pd-profile-name {
+  margin: 0 0 4px;
+  color: #F5F7FA;
+  font-size: 24px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.pd-profile-tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid #252B36;
+}
+
+.pd-profile-tab {
+  position: relative;
+  padding: 0 0 12px;
+  border: 0;
+  background: transparent;
+  color: #8B93A1;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pd-profile-tab:disabled {
+  cursor: not-allowed;
+}
+
+.pd-profile-tab-active {
+  color: #F5F7FA;
+}
+
+.pd-profile-tab-active::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: #00E676;
+  content: "";
+}
