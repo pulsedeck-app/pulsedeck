@@ -703,3 +703,52 @@ textarea {
   background: #00E676;
   content: "";
 }
+
+/* PulseDeck splash screen */
+
+.pd-splash {
+  min-height: 100vh;
+  background: #05070A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  animation: pd-splash-fade-in 0.8s ease-out both;
+}
+
+.pd-splash-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.pd-splash-title {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.pd-splash-dot {
+  color: #00E676;
+}
+
+.pd-splash-tagline {
+  margin: 0;
+  color: #8B949E;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+@keyframes pd-splash-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
