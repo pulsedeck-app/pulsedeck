@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 import { createCoinRecord } from '../coinService.js'
 
@@ -40,71 +39,60 @@ export default function CreateCoinForm({ user }) {
   }
 
   return (
-    <form onSubmit={submit} style={{
-      display: 'grid',
-      gap: 12,
-      padding: 16,
-      background: '#11141B',
-      border: '1px solid #1A1F2B',
-      borderRadius: 14,
-      color: '#F5F7FA'
-    }}>
-      <h3 style={{ margin: 0 }}>Create Token Record</h3>
+    <form onSubmit={submit} className="pd-card">
+      <h3 className="pd-section-title">
+        Create Token Record
+      </h3>
 
       <input
+        className="pd-input"
         value={name}
         onChange={event => setName(event.target.value)}
         placeholder="Token name"
         maxLength={40}
         required
-        style={inputStyle}
       />
 
       <input
+        className="pd-input"
         value={symbol}
         onChange={event => setSymbol(event.target.value)}
         placeholder="Token symbol"
         maxLength={10}
         required
-        style={inputStyle}
       />
 
       <textarea
+        className="pd-textarea"
         value={description}
         onChange={event => setDescription(event.target.value)}
         placeholder="Describe your token..."
         maxLength={300}
         rows={3}
-        style={inputStyle}
       />
 
-      <button disabled={loading} style={buttonStyle}>
+      <button
+        disabled={loading}
+        className="pd-primary-button"
+      >
         {loading ? 'Creating...' : 'Create Token Record'}
       </button>
 
-      {status && <p>{status}</p>}
+      {status && (
+        <p
+          style={{
+            color: status === 'Token record created successfully.'
+              ? '#00E676'
+              : '#FF6B6B'
+          }}
+        >
+          {status}
+        </p>
+      )}
 
-      <small style={{ color: '#9CA3AF' }}>
+      <small className="pd-muted-text">
         This creates a database record only. It does not mint a Solana token.
       </small>
     </form>
   )
 }
-
-const inputStyle = {
-  width: '100%',
-  padding: 12,
-  borderRadius: 9,
-  border: '1px solid #283040',
-  background: '#05070A',
-  color: '#F5F7FA'
-}
-
-const buttonStyle = {
-  padding: 13,
-  border: 0,
-  borderRadius: 9,
-  background: '#00E676',
-  color: '#05070A',
-  fontWeight: 'bold'
-      }
