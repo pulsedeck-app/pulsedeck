@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 import { registerUser, loginUser } from '../auth.js'
 
@@ -28,81 +27,54 @@ export default function AuthForm() {
   }
 
   return (
-    <form onSubmit={submit} style={{
-      background: '#11141B',
-      border: '1px solid #1A1F2B',
-      borderRadius: 14,
-      padding: 18,
-      color: '#F5F7FA'
-    }}>
-      <h2>{mode === 'login' ? 'Welcome back' : 'Create your account'}</h2>
+    <form onSubmit={submit} className="pd-form">
+      <h2 className="pd-section-title">
+        {mode === 'login' ? 'Welcome back' : 'Create your account'}
+      </h2>
 
       <input
+        className="pd-input"
         type="email"
         placeholder="Email address"
         value={email}
         onChange={e => setEmail(e.target.value)}
         required
-        style={inputStyle}
       />
 
       <input
+        className="pd-input"
         type="password"
         placeholder="Password (at least 6 characters)"
         value={password}
         onChange={e => setPassword(e.target.value)}
         minLength={6}
         required
-        style={inputStyle}
       />
 
-      <button type="submit" disabled={loading} style={buttonStyle}>
+      <button
+        type="submit"
+        className="pd-primary-button"
+        disabled={loading}
+      >
         {loading ? 'Please wait...' : mode === 'login' ? 'Sign In' : 'Create Account'}
       </button>
 
       <button
         type="button"
+        className="pd-secondary-button"
         onClick={() => {
           setMode(mode === 'login' ? 'register' : 'login')
           setError('')
         }}
-        style={switchStyle}
       >
         {mode === 'login' ? 'Create a new account' : 'Already have an account? Sign in'}
       </button>
 
-      {error && <p style={{ color: '#FF6B6B' }}>{error}</p>}
+      {error && (
+        <p style={{ color: '#FF6B6B' }}>
+          {error}
+        </p>
+      )}
     </form>
   )
-}
-
-const inputStyle = {
-  display: 'block',
-  width: '100%',
-  padding: 13,
-  marginTop: 12,
-  borderRadius: 9,
-  border: '1px solid #283040',
-  background: '#05070A',
-  color: '#F5F7FA'
-}
-
-const buttonStyle = {
-  width: '100%',
-  padding: 13,
-  marginTop: 14,
-  border: 0,
-  borderRadius: 9,
-  background: '#00E676',
-  color: '#05070A',
-  fontWeight: 'bold'
-}
-
-const switchStyle = {
-  width: '100%',
-  padding: 12,
-  marginTop: 8,
-  background: 'transparent',
-  border: 0,
-  color: '#38BDF8'
 }
