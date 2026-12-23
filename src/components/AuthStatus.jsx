@@ -73,36 +73,29 @@ export default function AuthStatus() {
     }
   }
 
-  if (loading) return <p>Checking account...</p>
+  if (loading) {
+    return <p className="pd-muted-text">Checking account...</p>
+  }
 
   if (!user) {
-    return <p style={{ color: '#9CA3AF' }}>Not signed in</p>
+    return <p className="pd-muted-text">Not signed in</p>
   }
 
   return (
-    <div style={{
-      background: '#11141B',
-      border: '1px solid #1A1F2B',
-      borderRadius: 12,
-      padding: 14,
-      color: '#F5F7FA'
-    }}>
+    <div className="pd-card">
       <p style={{ color: '#00E676' }}>Account connected</p>
       <p>{user.email}</p>
 
       {profileMessage && (
-        <p style={{ color: '#9CA3AF' }}>
+        <p className="pd-muted-text">
           {profileMessage}
         </p>
       )}
 
-      <button onClick={logout} style={{
-        padding: 11,
-        borderRadius: 8,
-        background: '#1A1F2B',
-        border: '1px solid #283040',
-        color: '#F5F7FA'
-      }}>
+      <button
+        onClick={logout}
+        className="pd-secondary-button"
+      >
         Sign Out
       </button>
 
