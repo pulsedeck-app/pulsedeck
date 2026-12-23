@@ -6,6 +6,7 @@ import BottomNav from './components/BottomNav.jsx'
 import WalletButton from './components/WalletButton.jsx'
 import AuthForm from './components/AuthForm.jsx'
 import AuthStatus from './components/AuthStatus.jsx'
+import ProfileHeader from './components/ProfileHeader.jsx'
 import CreateCoinForm from './components/CreateCoinForm.jsx'
 import CoinFeed from './components/CoinFeed.jsx'
 import CoinSearch from './components/CoinSearch.jsx'
@@ -208,6 +209,7 @@ export default function App() {
             </p>
           ) : authUser ? (
             <>
+              <ProfileHeader user={authUser} />
               <AuthStatus />
               <CreateCoinForm user={authUser} />
               <CalloutForm user={authUser} />
