@@ -4,7 +4,6 @@ import { PublicKey, LAMPORTS_PER_SOL } from '@solana/web3.js'
 import AppHeader from './components/AppHeader.jsx'
 import BottomNav from './components/BottomNav.jsx'
 import WalletButton from './components/WalletButton.jsx'
-import AuthForm from './components/AuthForm.jsx'
 import AuthStatus from './components/AuthStatus.jsx'
 import ProfileHeader from './components/ProfileHeader.jsx'
 import CreateCoinForm from './components/CreateCoinForm.jsx'
@@ -12,6 +11,8 @@ import CoinFeed from './components/CoinFeed.jsx'
 import CoinSearch from './components/CoinSearch.jsx'
 import CalloutForm from './components/CalloutForm.jsx'
 import CalloutFeed from './components/CalloutFeed.jsx'
+import SplashScreen from './components/SplashScreen.jsx'
+import LoginScreen from './components/LoginScreen.jsx'
 
 import { watchAuthState } from './auth.js'
 import { getDevnetConnection } from './solana.js'
@@ -25,6 +26,7 @@ export default function App() {
   const [balanceError, setBalanceError] = useState('')
   const [authUser, setAuthUser] = useState(null)
   const [authLoading, setAuthLoading] = useState(true)
+  const [splashDone, setSplashDone] = useState(false)
 
   useEffect(() => {
     const unsubscribe = watchAuthState(user => {
@@ -33,6 +35,14 @@ export default function App() {
     })
 
     return unsubscribe
+  }, [])
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setSplashDone(true)
+    }, 1500)
+
+    return () => clearTimeout(timer)
   }, [])
 
   useEffect(() => {
@@ -80,6 +90,14 @@ export default function App() {
       cancelled = true
     }
   }, [walletAddress])
+
+  if (authLoading || !splashDone) {
+    return <SplashScreen />
+  }
+
+  if (!authUser) {
+    return <LoginScreen />
+  }
 
   return (
     <main className="pd-app">
@@ -199,24 +217,19 @@ export default function App() {
         </section>
       )}
 
-      {activeTab === 'Account' && (
-        <section className="pd-form">
+      {authUser && (
+        <section
+          className="pd-form"
+          style={{
+            display: activeTab === 'Account' ? undefined : 'none'
+          }}
+        >
           <h3 className="pd-section-title">Account</h3>
 
-          {authLoading ? (
-            <p className="pd-muted-text">
-              Checking account...
-            </p>
-          ) : authUser ? (
-            <>
-              <ProfileHeader user={authUser} />
-              <AuthStatus />
-              <CreateCoinForm user={authUser} />
-              <CalloutForm user={authUser} />
-            </>
-          ) : (
-            <AuthForm />
-          )}
+          <ProfileHeader user={authUser} />
+          <AuthStatus />
+          <CreateCoinForm user={authUser} />
+          <CalloutForm user={authUser} />
         </section>
       )}
 
