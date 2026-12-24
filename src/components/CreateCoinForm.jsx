@@ -39,7 +39,7 @@ export default function CreateCoinForm({ user }) {
   }
 
   return (
-    <form onSubmit={submit} className="pd-card">
+        <form onSubmit={submit} className="pd-card pd-form">
       <h3 className="pd-section-title">
         Create Token Record
       </h3>
