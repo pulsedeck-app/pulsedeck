@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 import { createCallout } from '../calloutService.js'
 import { watchLatestCoins } from '../coinService.js'
@@ -66,31 +65,25 @@ export default function CalloutForm({ user }) {
   }
 
   return (
-    <form onSubmit={submit} style={{
-      background: '#11141B',
-      border: '1px solid #1A1F2B',
-      borderRadius: 14,
-      padding: 16,
-      display: 'grid',
-      gap: 12,
-      color: '#F5F7FA'
-    }}>
-      <h3 style={{ margin: 0 }}>Share a Callout</h3>
+    <form onSubmit={submit} className="pd-card pd-form">
+      <h3 className="pd-section-title">
+        Share a Callout
+      </h3>
 
       {coinsLoading ? (
-        <p style={{ color: '#9CA3AF' }}>Loading tokens...</p>
+        <p className="pd-muted-text">Loading tokens...</p>
       ) : coinsError ? (
         <p style={{ color: '#FF6B6B' }}>{coinsError}</p>
       ) : coins.length === 0 ? (
-        <p style={{ color: '#9CA3AF' }}>
+        <p className="pd-muted-text">
           No tokens available. Create a token record first.
         </p>
       ) : (
         <select
+          className="pd-select"
           value={coinId}
           onChange={event => setCoinId(event.target.value)}
           required
-          style={inputStyle}
         >
           <option value="">Select a token</option>
 
@@ -103,46 +96,38 @@ export default function CalloutForm({ user }) {
       )}
 
       <textarea
+        className="pd-textarea"
         value={message}
         onChange={event => setMessage(event.target.value)}
         placeholder="Share your market observation..."
         maxLength={500}
         rows={4}
         required
-        style={inputStyle}
       />
 
-      <small style={{ color: '#9CA3AF' }}>
+      <small className="pd-muted-text">
         {message.length}/500 characters
       </small>
 
       <button
         type="submit"
         disabled={loading || coinsLoading || !!coinsError || !coinId || coins.length === 0}
-        style={buttonStyle}
+        className="pd-primary-button"
       >
         {loading ? 'Posting...' : 'Publish Callout'}
       </button>
 
-      {status && <p>{status}</p>}
+      {status && (
+        <p
+          style={{
+            color: status === 'Callout submitted successfully.'
+              ? '#00E676'
+              : '#FF6B6B'
+          }}
+        >
+          {status}
+        </p>
+      )}
     </form>
   )
-}
-
-const inputStyle = {
-  width: '100%',
-  padding: 12,
-  borderRadius: 9,
-  border: '1px solid #283040',
-  background: '#05070A',
-  color: '#F5F7FA'
-}
-
-const buttonStyle = {
-  padding: 13,
-  border: 0,
-  borderRadius: 9,
-  background: '#00E676',
-  color: '#05070A',
-  fontWeight: 'bold'
 }
