@@ -790,3 +790,200 @@ textarea {
   line-height: 1.5;
   text-align: center;
 }
+
+/* =================================
+   PULSEDECK SIDE DRAWER
+================================= */
+
+.pd-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: stretch;
+}
+
+.pd-drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: rgba(0, 0, 0, 0.68);
+  cursor: pointer;
+  animation: pd-drawer-fade 0.2s ease;
+}
+
+.pd-drawer-panel {
+  position: relative;
+  z-index: 1;
+  width: 78%;
+  max-width: 340px;
+  min-height: 100%;
+  padding: 24px 18px;
+  background: #11141B;
+  border-right: 1px solid #252B36;
+  color: #F5F7FA;
+  display: flex;
+  flex-direction: column;
+  animation: pd-drawer-slide 0.25s ease-out;
+}
+
+.pd-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.pd-drawer-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pd-drawer-avatar {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  border-radius: 50%;
+  background: #00E676;
+  color: #05070A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.pd-drawer-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.pd-drawer-user-info strong {
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pd-drawer-user-info span {
+  font-size: 11px;
+  color: #858D9B;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pd-drawer-close {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #252B36;
+  border-radius: 10px;
+  background: transparent;
+  color: #F5F7FA;
+  cursor: pointer;
+}
+
+.pd-drawer-divider {
+  height: 1px;
+  background: #252B36;
+  margin: 4px 0 18px;
+}
+
+.pd-drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pd-drawer-item {
+  width: 100%;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 13px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: #F5F7FA;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pd-drawer-item:active:not(:disabled) {
+  background: #1A1F2B;
+}
+
+.pd-drawer-item svg {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pd-drawer-disabled {
+  color: #858D9B;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.pd-drawer-soon {
+  margin-left: auto;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #252B36;
+  color: #858D9B;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.pd-drawer-logout {
+  color: #FF6B6B;
+  margin-top: 2px;
+}
+
+.pd-drawer-logout:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.pd-drawer-error {
+  margin: 12px 4px;
+  color: #FF6B6B;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@keyframes pd-drawer-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes pd-drawer-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
