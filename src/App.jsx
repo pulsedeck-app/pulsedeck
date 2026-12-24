@@ -7,7 +7,7 @@ import SideDrawer from './components/SideDrawer.jsx'
 import WalletButton from './components/WalletButton.jsx'
 import AuthStatus from './components/AuthStatus.jsx'
 import ProfileHeader from './components/ProfileHeader.jsx'
-import CreateCoinForm from './components/CreateCoinForm.jsx'
+import CreateCoinScreen from './components/CreateCoinScreen.jsx'
 import CoinFeed from './components/CoinFeed.jsx'
 import CoinSearch from './components/CoinSearch.jsx'
 import CalloutForm from './components/CalloutForm.jsx'
@@ -238,8 +238,7 @@ export default function App() {
 
       {activeTab === 'Create' && (
         <section>
-          <h3 className="pd-section-title">Create a coin</h3>
-          <CreateCoinForm user={authUser} />
+          <CreateCoinScreen user={authUser} />
 
           <h3 className="pd-section-title">Share a callout</h3>
           <CalloutForm user={authUser} />
