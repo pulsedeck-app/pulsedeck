@@ -3,6 +3,7 @@ import { PublicKey, LAMPORTS_PER_SOL } from '@solana/web3.js'
 
 import AppHeader from './components/AppHeader.jsx'
 import BottomNav from './components/BottomNav.jsx'
+import SideDrawer from './components/SideDrawer.jsx'
 import WalletButton from './components/WalletButton.jsx'
 import AuthStatus from './components/AuthStatus.jsx'
 import ProfileHeader from './components/ProfileHeader.jsx'
@@ -27,6 +28,7 @@ export default function App() {
   const [authUser, setAuthUser] = useState(null)
   const [authLoading, setAuthLoading] = useState(true)
   const [splashDone, setSplashDone] = useState(false)
+  const [drawerOpen, setDrawerOpen] = useState(false)
 
   useEffect(() => {
     const unsubscribe = watchAuthState(user => {
@@ -40,7 +42,7 @@ export default function App() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setSplashDone(true)
-        }, 3000)
+    }, 3000)
 
     return () => clearTimeout(timer)
   }, [])
@@ -106,7 +108,7 @@ export default function App() {
         solBalance={solBalance}
         balanceLoading={balanceLoading}
         authUser={authUser}
-        onOpenAccount={() => setActiveTab('Account')}
+        onOpenAccount={() => setDrawerOpen(true)}
       />
 
       <div
@@ -227,8 +229,19 @@ export default function App() {
           <h3 className="pd-section-title">Account</h3>
 
           <ProfileHeader user={authUser} />
-          <AuthStatus />
+
+          <div style={{ display: 'none' }}>
+            <AuthStatus />
+          </div>
+        </section>
+      )}
+
+      {activeTab === 'Create' && (
+        <section>
+          <h3 className="pd-section-title">Create a coin</h3>
           <CreateCoinForm user={authUser} />
+
+          <h3 className="pd-section-title">Share a callout</h3>
           <CalloutForm user={authUser} />
         </section>
       )}
@@ -236,6 +249,13 @@ export default function App() {
       <BottomNav
         activeTab={activeTab}
         onChange={setActiveTab}
+      />
+
+      <SideDrawer
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        user={authUser}
+        onNavigate={setActiveTab}
       />
     </main>
   )
