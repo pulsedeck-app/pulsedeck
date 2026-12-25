@@ -1,0 +1,213 @@
+.pd-coins-page {
+  width: 100%;
+  min-width: 0;
+  padding: 0 0 30px;
+  color: #F5F7FA;
+}
+
+/* Top navigation tabs */
+
+.pd-coins-top-tabs {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  min-height: 52px;
+  border-bottom: 1px solid #252B36;
+}
+
+.pd-coins-top-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 52px;
+  color: #858D9B;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pd-coins-top-tab-active {
+  color: #00E676;
+}
+
+.pd-coins-top-tab-active::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: #00E676;
+  content: '';
+}
+
+.pd-coins-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Filter pills */
+
+.pd-coins-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 17px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pd-coins-filter-row::-webkit-scrollbar {
+  display: none;
+}
+
+.pd-coins-filter {
+  flex: 0 0 auto;
+  padding: 8px 13px;
+  border: 1px solid #252B36;
+  border-radius: 20px;
+  background: #11141B;
+  color: #858D9B;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pd-coins-filter-active {
+  border-color: #00E676;
+  background: #10251B;
+  color: #00E676;
+}
+
+/* Coins list */
+
+.pd-coins-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+}
+
+.pd-coins-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-width: 0;
+  padding: 13px 11px;
+  border: 1px solid #252B36;
+  border-radius: 14px;
+  background: #11141B;
+}
+
+/* Letter tile */
+
+.pd-coins-tile {
+  flex: 0 0 60px;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #252B36;
+  border-radius: 15px;
+  background: #19221E;
+  color: #00E676;
+  font-size: 24px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* Coin information */
+
+.pd-coins-main {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.pd-coins-name {
+  overflow: hidden;
+  color: #F5F7FA;
+  font-size: 14px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pd-coins-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  color: #858D9B;
+  font-size: 11px;
+}
+
+.pd-coins-dot {
+  color: #596170;
+}
+
+.pd-coins-description {
+  margin: 6px 0 0;
+  overflow: hidden;
+  color: #858D9B;
+  font-size: 11px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Placeholder market values */
+
+.pd-coins-stats {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  color: #858D9B;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Loading, empty and error states */
+
+.pd-coins-state {
+  padding: 30px 16px;
+  border: 1px solid #252B36;
+  border-radius: 14px;
+  background: #11141B;
+  color: #858D9B;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.pd-coins-error {
+  color: #FF6B6B;
+}
+
+/* Small screens */
+
+@media (max-width: 380px) {
+  .pd-coins-card {
+    gap: 8px;
+    padding: 11px 8px;
+  }
+
+  .pd-coins-tile {
+    flex-basis: 52px;
+    width: 52px;
+    height: 52px;
+    font-size: 21px;
+  }
+
+  .pd-coins-stats {
+    font-size: 10px;
+  }
+
+  .pd-coins-name {
+    font-size: 13px;
+  }
+}
