@@ -9,6 +9,7 @@ import AuthStatus from './components/AuthStatus.jsx'
 import ProfileHeader from './components/ProfileHeader.jsx'
 import CreateCoinScreen from './components/CreateCoinScreen.jsx'
 import CoinFeed from './components/CoinFeed.jsx'
+import CoinsPage from './components/CoinsPage';
 import CoinSearch from './components/CoinSearch.jsx'
 import CalloutForm from './components/CalloutForm.jsx'
 import CalloutFeed from './components/CalloutFeed.jsx'
@@ -192,11 +193,7 @@ export default function App() {
         <section>
           <h3 className="pd-section-title">Markets</h3>
 
-          <div className="pd-card">
-            <p className="pd-coming-soon">
-              Solana token markets coming soon.
-            </p>
-          </div>
+          <CoinsPage />
         </section>
       )}
 
@@ -240,7 +237,6 @@ export default function App() {
         <section>
           <CreateCoinScreen user={authUser} />
 
-          <h3 className="pd-section-title">Share a callout</h3>
           <CalloutForm user={authUser} />
         </section>
       )}
