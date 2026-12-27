@@ -1,4 +1,3 @@
-
 import {
   collection,
   doc,
@@ -24,8 +23,35 @@ export async function createCoinRecord(coinData) {
   const name = coinData.name.trim()
   const symbol = coinData.symbol.trim()
 
+  const {
+    imageData,
+    xLink,
+    telegramLink,
+    website,
+    ...otherCoinData
+  } = coinData
+
+  const optionalFields = {}
+
+  if (typeof imageData === 'string' && imageData.trim()) {
+    optionalFields.imageData = imageData.trim()
+  }
+
+  if (typeof xLink === 'string' && xLink.trim()) {
+    optionalFields.xLink = xLink.trim()
+  }
+
+  if (typeof telegramLink === 'string' && telegramLink.trim()) {
+    optionalFields.telegramLink = telegramLink.trim()
+  }
+
+  if (typeof website === 'string' && website.trim()) {
+    optionalFields.website = website.trim()
+  }
+
   return addDoc(coinsRef, {
-    ...coinData,
+    ...otherCoinData,
+    ...optionalFields,
     name,
     symbol,
     nameLower: name.toLowerCase(),
