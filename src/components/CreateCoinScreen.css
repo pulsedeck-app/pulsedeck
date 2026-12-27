@@ -87,7 +87,7 @@
   font-size: 11px;
 }
 
-/* Media upload placeholder */
+/* Original media placeholder styles */
 
 .pd-create-media-disabled {
   min-height: 125px;
@@ -121,6 +121,119 @@
   color: #858D9B;
   font-size: 10px;
   font-weight: 700;
+}
+
+/* Working picture picker */
+
+.pd-create-media-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pd-create-media-empty {
+  width: 100%;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  border: 1px dashed #394250;
+  border-radius: 14px;
+  background: #11141B;
+  color: #858D9B;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.pd-create-media-empty:active {
+  border-color: #00E676;
+  background: #10251B;
+}
+
+.pd-create-media-empty svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: #00E676;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pd-create-media-empty strong {
+  color: #F5F7FA;
+  font-size: 13px;
+}
+
+.pd-create-media-empty small {
+  color: #858D9B;
+  font-size: 11px;
+}
+
+.pd-create-image-preview {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 256px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #252B36;
+  border-radius: 14px;
+  background: #FFFFFF;
+  cursor: pointer;
+}
+
+.pd-create-image-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pd-create-media-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.pd-create-media-button {
+  min-height: 38px;
+  padding: 0 18px;
+  border: 1px solid #394250;
+  border-radius: 9px;
+  background: #11141B;
+  color: #F5F7FA;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pd-create-media-button:active {
+  border-color: #00E676;
+}
+
+.pd-create-media-remove {
+  color: #FF6B6B;
+}
+
+.pd-create-media-error {
+  margin: 0;
+  color: #FF6B6B;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 /* Pool pair options */
